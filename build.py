@@ -2,7 +2,7 @@
 """Builds the Messify static site into ./dist. Run: python3 build.py"""
 import json, os, html
 from urllib.parse import quote
-from datetime import date
+from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
@@ -269,14 +269,41 @@ def quote_bar(has_form):
     return (f'<div class="qbar" data-qbar><a class="btn" href="{href}" data-k="quote">Get a quote</a>'
             f'<a class="btn btn--ghost" href="{wa}" target="_blank" rel="noopener" data-k="whatsapp">{I["wa"]}WhatsApp</a></div>')
 
-# Seasonal strip in the fixed header. The build drops it after PROMO_UNTIL; site.js also removes it on the day, without a rebuild.
-PROMO_UNTIL = '2026-12-04'
+# Seasonal strips in the fixed header, one at a time. Each runs from 'from' up to (not including) 'until', UAE time.
+# The build ships the live strip plus any starting in the next 45 days (hidden); site.js swaps them on the day, without a rebuild.
+PROMOS = [
+    {'id': 'national_day', 'from': '2026-11-01', 'until': '2026-12-04', 'event': '2026-12-02',
+     'href': '/catering/national-day/', 'lead': 'Eid Al Etihad is on 2 December.',
+     'long': 'Book your office or family National Day catering now.', 'short': 'Book National Day catering.',
+     'guide': 'Eid Al Etihad is on 2 December: see National Day catering', 'office': 'Planning a National Day celebration for your team?',
+     'skip': '/guides/uae-national-day-office-celebration/'},
+    {'id': 'year_end', 'from': '2026-12-04', 'until': '2026-12-30', 'event': '',
+     'href': '/catering/christmas-year-end-parties/', 'lead': 'Office party season is here.',
+     'long': 'Book your year-end, Christmas or New Year party catering now.', 'short': 'Book year-end party catering.',
+     'guide': 'December is office party season: see year-end party catering', 'office': 'Planning the team year-end party?',
+     'skip': '/guides/office-year-end-party-catering/'},
+]
+BUILD_DAY = date.today().isoformat()
+
+def active_promo(day=None):
+    day = day or BUILD_DAY
+    return next((p for p in PROMOS if p['from'] <= day < p['until']), None)
+
+def shipped_promos():
+    soon = (date.fromisoformat(BUILD_DAY) + timedelta(days=45)).isoformat()
+    return [p for p in PROMOS if p['until'] > BUILD_DAY and p['from'] <= soon]
+
 def promo_strip():
-    return ('<a class="promo" href="/catering/national-day/#quote" data-promo data-until="2026-12-04T00:00:00+04:00" data-event="2026-12-02T00:00:00+04:00">'
-            '<b>Eid Al Etihad is on 2 December.</b> '
-            '<span class="promo-long">Book your office or family National Day catering now.</span>'
-            '<span class="promo-short">Book National Day catering.</span>'
-            '<span class="promo-count" data-promo-count></span> <span aria-hidden="true">→</span></a>')
+    live = active_promo()
+    out = []
+    for p in shipped_promos():
+        ev = f' data-event="{p["event"]}T00:00:00+04:00"' if p['event'] else ''
+        out.append(f'<a class="promo" href="{p["href"]}#quote" data-promo="{p["id"]}" data-from="{p["from"]}T00:00:00+04:00" data-until="{p["until"]}T00:00:00+04:00"{ev}{"" if p is live else " hidden"}>'
+                   f'<b>{p["lead"]}</b> '
+                   f'<span class="promo-long">{p["long"]}</span>'
+                   f'<span class="promo-short">{p["short"]}</span>'
+                   f'<span class="promo-count" data-promo-count></span> <span aria-hidden="true">→</span></a>')
+    return '\n'.join(out)
 
 def render(page, body):
     qbar = ''
@@ -284,8 +311,8 @@ def render(page, body):
         body, has_form = lift_quote(body)
         qbar = quote_bar(has_form)
         page = dict(page, body_class=(page.get('body_class', '') + ' has-qbar').strip())
-    promo = TODAY < PROMO_UNTIL and page.get('path') not in ('/404.html', '/404/') and not page.get('file')
-    if promo:
+    promo = bool(shipped_promos()) and page.get('path') not in ('/404.html', '/404/') and not page.get('file')
+    if promo and active_promo():
         page = dict(page, body_class=(page.get('body_class', '') + ' has-promo').strip())
     hdr = header(page)
     if promo:
@@ -1216,6 +1243,7 @@ def page_catering():
         ('Which areas do you cater in?', 'We cater across Dubai, Sharjah, Ajman, Abu Dhabi, Ras Al Khaimah, Umm Al Quwain and Fujairah. Events further from Dubai need a little more notice, so share your date early.'),
         ('How is catering priced?', 'Every quote is custom, based on your headcount and the menu you choose.'),
         ('Do you do buffet setups?', 'Yes. We set up full buffets at your venue, from office lunches and house parties to weddings, with the menu built around your headcount.'),
+        ('Do you offer event catering packages?', 'Yes, built for your event rather than picked from a fixed list. Choose delivered ready to serve or a full buffet setup, then the courses and cuisines, and we quote a per-person package for your headcount.'),
         ('Is your catering halal?', 'Yes. All our catering menus are 100% halal.'),
         ('Can we choose our own menu?', 'Yes. Pick any mix of appetisers, main courses, salads, desserts and beverages, in Indian, Arabic, Continental, Italian, Chinese or other flavours.'),
         ('How much does catering cost per person in Dubai?', 'It depends on the menu, the headcount and the service style: delivered ready to serve costs less than a full buffet setup. Every Messify quote is built for your event. Our guide to how catering is priced in Dubai explains what moves the price.'),
@@ -1235,7 +1263,7 @@ def page_catering():
                     'Indian catering', 'Arabic catering', 'Continental catering', 'Italian catering', 'Chinese catering')]}}
     page = {'path': '/catering/', 'mode': 'catering', 'nav': 'catering', 'exact': True,
             'title': 'Catering Services in Dubai: Buffet & Event Catering | Messify',
-            'desc': 'Halal catering company in Dubai and across the UAE: buffet setups, corporate events, office lunches, parties and weddings. Custom menus quoted by headcount.',
+            'desc': 'Event and buffet catering in Dubai and all 7 emirates: corporate events, office lunches, parties and weddings. Custom catering packages, priced per person.',
             'cta': ('#quote', 'Get a quote', 'Quote'),
             'preload': '<link rel="preload" as="image" href="/assets/img/cat-serving-640.webp" imagesrcset="/assets/img/cat-serving-640.webp 640w, /assets/img/cat-serving.webp 1100w" imagesizes="(min-width: 900px) 45vw, 100vw">\n',
             'schema': [ORG, BUSINESS, service, faq_schema(faqs), crs]}
@@ -1297,7 +1325,7 @@ def page_catering():
     <div>
       <p class="eyebrow">Fully customisable</p>
       <h2 class="h2" id="builder-title">Your menu, built around your event.</h2>
-      <p class="lede">No fixed packages. Pick the courses, the flavours and your headcount, and we'll build the menu to fit.</p>
+      <p class="lede">Catering packages built around your event, not a fixed list. Pick the courses, the flavours and your headcount, and we'll build the menu and price per person to fit.</p>
       <div class="composer">
         <fieldset class="opt"><legend>Courses <span>(pick any)</span></legend>{chips('course', ['Appetisers', 'Main course', 'Salads', 'Desserts', 'Beverages'], ['Main course', 'Desserts'])}</fieldset>
         <fieldset class="opt"><legend>Flavours <span>(pick any)</span></legend>{chips('flavour', ['Indian', 'Arabic', 'Continental', 'Italian', 'Chinese', 'Other'], ['Indian', 'Arabic'])}</fieldset>
@@ -1709,8 +1737,9 @@ OFFICE_GUIDES = {'/guides/staff-meal-plans-companies-dubai/', '/guides/office-lu
 
 def guide_cta(kind, path):
     """Catering guides ask for the quote straight after the quick answer; office meal-plan guides point teams to catering."""
-    nd = TODAY < PROMO_UNTIL and path != '/guides/uae-national-day-office-celebration/'
-    season = (' <a href="/catering/national-day/">Eid Al Etihad is on 2 December: see National Day catering</a>.' if nd else '')
+    pr = active_promo()
+    nd = pr and path != pr['skip']
+    season = (f' <a href="{pr["href"]}">{pr["guide"]}</a>.' if nd else '')
     if kind == 'catering':
         wa = WA + '?text=' + quote("Hi Messify, I'd like a catering quote.")
         return f'''<div class="gcta">
@@ -1718,7 +1747,7 @@ def guide_cta(kind, path):
       <div class="gcta__actions"><a class="btn btn--sm" href="#quote">Get a quote</a><a class="btn btn--sm btn--ghost" href="{wa}" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>'''
     if path in OFFICE_GUIDES:
-        extra = (' <a href="/catering/national-day/">Planning a National Day celebration for your team?</a>' if nd else '')
+        extra = (f' <a href="{pr["href"]}">{pr["office"]}</a>' if nd else '')
         return f'''<div class="gcta gcta--quiet"><p><b>Also feeding the whole office for an event?</b> We cater team lunches, town halls and celebrations too: <a href="/catering/corporate-events/">corporate event catering</a>.{extra}</p></div>'''
     return ''
 
@@ -2515,7 +2544,7 @@ def page_guide_professionals():
 CATERING_GUIDES = [
     ('/guides/how-much-food-per-person-catering/', 'How much food per person for catering?',
      'Quantities per guest for rice, mains, sides, bread, desserts and drinks, with a calculator for your headcount.'),
-    ('/guides/catering-cost-dubai/', 'How catering is priced in Dubai',
+    ('/guides/catering-cost-dubai/', 'Catering cost in Dubai: office and event pricing',
      'What goes into a per-person catering price, what pushes it up, and how to compare quotes fairly.'),
     ('/guides/corporate-event-catering-checklist/', 'Corporate event catering checklist',
      'Headcount, dietary needs, building access, timings and invoices: what to sort before an office event.'),
@@ -2666,6 +2695,20 @@ def page_guide_catering_cost():
       <li><b>Compare the total,</b> including VAT, for your real headcount.</li>
     </ol>
 
+    <h2>Office catering cost in Dubai</h2>
+    <p>Office catering is priced the same way, per person, but the choices that move the price are different:</p>
+    <ul>
+      <li><b>Delivered or set up.</b> A working lunch delivered ready to serve costs least. A buffet laid out in your meeting room or pantry adds equipment and setup time. Staff to serve and clear add more.</li>
+      <li><b>Breakfast, breaks and lunch.</b> A full-day workshop with breakfast, a mid-morning break and lunch is priced as three services, not one.</li>
+      <li><b>Menu style.</b> Wraps, salads and rice bowls for a working lunch usually cost less per person than a hot buffet with several mains and desserts.</li>
+      <li><b>Building access.</b> Office towers that need a delivery pass, a service lift booking or a loading-bay slot can add time on the day. Share the details early.</li>
+      <li><b>One-off or every day.</b> Catering suits meetings and events. If the team needs lunch every working day, a meal plan is priced per meal: Messify plans work out at AED 25.63 to 30.71 per meal in the areas we deliver to. See <a href="/guides/staff-meal-plans-companies-dubai/">staff meal plans for companies</a>.</li>
+    </ul>
+    <p>For a meeting or an office event, see <a href="/catering/business-meetings/">office and meeting catering</a> or <a href="/catering/corporate-events/">corporate event catering</a>, and send us your headcount and serving time for a price.</p>
+
+    <h2>Catering packages in Dubai</h2>
+    <p>Many caterers sell fixed packages: a set number of dishes at a set price per person. They are easy to compare but often include dishes you don't need. A custom package starts from your event instead: choose the service style, the courses and the cuisines, and the caterer prices that per person. Either way, check the portions and the extras before you compare totals.</p>
+
     <h2>How to keep catering costs down</h2>
     <ul>
       <li><b>Get your headcount right.</b> Over-ordering is the most expensive mistake.</li>
@@ -2682,13 +2725,15 @@ def page_guide_catering_cost():
         ('Why do catering quotes vary so much?', 'Quotes differ in menu, portion sizes and what is included. Compare them with the same menu, the same headcount and all extras such as staff, setup and delivery added in.'),
         ('Does catering cost less per person for more guests?', 'Usually, yes. Cooking, transport and setup are shared across more guests. Events with very few guests often have a minimum order.'),
         ('Does a catering quote include VAT?', 'It depends on the caterer, so ask. Check whether the quote shows prices with or without VAT, and ask for a tax invoice if your company needs one.'),
+        ('How much does office catering cost in Dubai?', 'It is priced per person and depends on the menu, whether food is delivered ready to serve or set up as a buffet, and whether you need breakfast and breaks as well as lunch. Delivered working lunches cost least. For lunch every day, a meal plan is usually simpler: Messify plans work out at AED 25.63 to 30.71 per meal.'),
+        ('Are catering packages better value than a custom menu?', 'Not always. Fixed packages are easy to compare but can include dishes you don\'t need. Compare the menu, portions and extras for your real headcount, whichever you choose.'),
         ('How much does Messify catering cost?', 'Every Messify catering quote is custom, based on your headcount, the menu you choose and the service style. Send your date, location and headcount for a price.'),
     ]
-    article_page('/guides/catering-cost-dubai/', 'Catering prices', 'How Catering Is Priced in Dubai (Per Person) | Messify',
-                 'What goes into a catering price per person in Dubai, what pushes it up, what a quote should include and how to compare catering quotes fairly.',
-                 'How catering is priced in Dubai', 'Catering guide · 2026',
-                 'Most catering in Dubai is priced per person, based on the menu, the headcount and the service style, with staff, equipment, delivery and setup either included or added on. To compare quotes fairly, line up the menus and portions, add every extra and compare the total for your real headcount, including VAT.',
-                 sections, faqs, kind='catering', published=CG_DATE)
+    article_page('/guides/catering-cost-dubai/', 'Catering prices', 'Catering Cost in Dubai: Office & Event Pricing | Messify',
+                 'What office and event catering costs in Dubai: how per-person pricing works, what pushes it up, what a quote should include and how to compare quotes.',
+                 'Catering cost in Dubai: how office and event catering is priced', 'Catering guide · 2026',
+                 'Most catering in Dubai, from office lunches to events, is priced per person, based on the menu, the headcount and the service style, with staff, equipment, delivery and setup either included or added on. Delivered office lunches cost least; a full buffet setup with staff costs most. To compare quotes fairly, line up the menus and portions, add every extra and compare the total for your real headcount, including VAT.',
+                 sections, faqs, kind='catering', published=CG_DATE, updated='2026-11-30')
 
 def page_guide_corporate_checklist():
     sections = '''
@@ -3009,10 +3054,21 @@ CATER_AREAS = {
  'dubai': {
   'name': 'Dubai', 'short': 'Dubai',
   'card': 'Our meals are cooked in International City, so Dubai events get the shortest journey: office lunches, parties at home and large events.',
-  'title': 'Catering in Dubai: Corporate, Party & Buffet | Messify',
-  'desc': 'Catering in Dubai for office lunches, corporate events, parties at home and weddings. Buffet setups and custom halal menus, quoted by headcount.',
-  'h1': 'Event catering in Dubai, cooked across town.',
-  'lede': "Our meals are cooked in our partner kitchen in International City, so Dubai events get the shortest journey of all. Office lunches in Business Bay, a birthday at home in Mirdif, an orientation day in Academic City: every menu is custom, 100% halal and quoted by headcount.",
+  'title': 'Catering in Dubai: Event, Office & Party Catering | Messify',
+  'desc': 'Catering services in Dubai for events, offices, parties at home and weddings. A full buffet setup or delivered ready to serve, custom menus per person.',
+  'kicker': 'Catering services in Dubai',
+  'h1': 'Catering in Dubai, for events, offices and homes.',
+  'lede': "Event catering, office catering, party catering and buffets across Dubai. Our meals are cooked in our partner kitchen in International City, so Dubai events get the shortest journey of all: a launch in Business Bay, a team lunch in JLT, a birthday at home in Mirdif. Every menu is custom, 100% halal and quoted per person.",
+  'services_title': 'Event, office, party and home catering in Dubai.',
+  'services_lede': 'Six ways Dubai books us. Each one is delivered ready to serve or set up as a full buffet at your venue.',
+  'services': [
+    ('Event catering in Dubai', 'Launches, conferences, open days, award nights and community events, planned around your agenda and serving times. More on <a href="/catering/corporate-events/">corporate event catering</a>.'),
+    ('Office catering in Dubai', 'Team lunches, meetings, workshops and training days in Business Bay, DIFC, JLT, Silicon Oasis and Jebel Ali, timed to your break. More on <a href="/catering/business-meetings/">office and meeting catering</a>.'),
+    ('Party catering in Dubai', "Birthdays, kids' parties, graduations and year-end parties, with food children eat and a proper menu for the adults. More on <a href=\"/catering/birthday-parties/\">birthday party catering</a>."),
+    ('Home catering in Dubai', 'Family lunches, housewarmings, aqiqah and majlis gatherings in villas and flats, with a buffet laid out in your space. More on <a href="/catering/family-gatherings/">family gathering catering</a>.'),
+    ('Buffet catering in Dubai', 'Chafing dishes, serving ware and a full buffet line set up at your venue, for a few dozen guests or several hundred. Compare <a href="/guides/buffet-vs-plated-catering/">buffet and plated catering</a>.'),
+    ('Wedding catering in Dubai', 'Nikah, walima, mehndi and receptions at halls, gardens and homes, with separate halls catered if you need them. More on <a href="/catering/weddings/">wedding catering</a>.'),
+  ],
   'img': ('cat-serving-640.webp', 'cat-serving.webp', 1100, 1375, 'A gloved server lifting the lid of a chafing dish at a catered buffet'),
   'where_title': 'Across Dubai, from offices to homes.',
   'groups': [
@@ -3027,6 +3083,9 @@ CATER_AREAS = {
     ('Can you cater a party at home in Dubai?', "Yes. Birthdays, family gatherings and house parties are welcome. Tell us your headcount and the space you have, and we'll build a menu and setup to fit."),
     ('Do you set up buffets in Dubai?', 'Yes. We set up full buffets at your venue, from office lunches and house parties to weddings.'),
     ('How much does catering cost in Dubai?', 'Every quote is custom, based on your headcount, the courses you choose and the service style. Send your date, location and headcount for a price.'),
+    ('Do you offer catering packages in Dubai?', 'Yes, built around your event rather than a fixed list. Choose the service style, the courses and the cuisines, and we quote a per-person price for your headcount.'),
+    ('How do I choose a catering company in Dubai?', 'Compare quotes with the same menu, portions and headcount, check what each price includes (delivery, setup, staff and equipment), and ask for a written quote and a tax invoice if your company needs one.'),
+    ('How much notice do you need for catering in Dubai?', 'At least one day: we do not take same-day orders. For weddings, large events and busy dates such as December and Ramadan, book a few weeks ahead.'),
     ('Is your catering halal?', 'Yes. All our catering menus are 100% halal, and vegetarian dishes can be included in any menu.'),
   ],
  },
@@ -3079,10 +3138,19 @@ CATER_AREAS = {
  'abu-dhabi': {
   'name': 'Abu Dhabi', 'short': 'Abu Dhabi',
   'card': 'Corporate events, weddings and large gatherings in Abu Dhabi. Share your date early and we plan delivery around your event.',
-  'title': 'Catering in Abu Dhabi: Corporate & Events | Messify',
-  'desc': 'Catering in Abu Dhabi for corporate events, weddings, university events and large gatherings. Custom halal menus and buffet setups, quoted by headcount.',
-  'h1': 'Event catering in Abu Dhabi.',
-  'lede': 'We cater corporate events, weddings, university events and large gatherings in Abu Dhabi. It is the longest journey from our kitchen in International City, so we plan every Abu Dhabi event around the drive. Share your date early.',
+  'title': 'Event Catering in Abu Dhabi: Corporate & Weddings | Messify',
+  'desc': 'Event catering in Abu Dhabi for corporate events, meetings, weddings and large gatherings. Buffet setups and custom menus, quoted per person.',
+  'kicker': 'Event catering in Abu Dhabi · <span lang="ar" dir="rtl">تموين مناسبات في أبوظبي</span>',
+  'h1': 'Event catering in Abu Dhabi, from offices to weddings.',
+  'lede': 'Corporate event catering, catering for meetings, weddings and large gatherings across Abu Dhabi, with buffet setups at your venue and custom menus quoted per person. Abu Dhabi is a longer drive from our kitchen in International City, so we plan every event around the journey. Share your date early.',
+  'services_title': 'Corporate, meeting and wedding catering in Abu Dhabi.',
+  'services_lede': 'What Abu Dhabi books us for most.',
+  'services': [
+    ('Corporate event catering in Abu Dhabi', 'Conferences, launches, team days and annual parties on Al Maryah, Al Reem and in the city, planned around your agenda. More on <a href="/catering/corporate-events/">corporate event catering</a>.'),
+    ('Catering for meetings and offices', 'Working lunches, workshops and training days, including sites in Mussafah, ICAD and KIZAD. More on <a href="/catering/business-meetings/">meeting catering</a>.'),
+    ('Wedding catering in Abu Dhabi', 'Nikah, walima and receptions at halls, gardens and homes, with separate halls catered if you need them. More on <a href="/catering/weddings/">wedding catering</a>.'),
+    ('Party and family events', "Birthdays, family gatherings and Eid open houses in Khalifa City, MBZ City, Al Raha and Yas. More on <a href=\"/catering/family-gatherings/\">family gathering catering</a>."),
+  ],
   'img': ('cat-chef-640.webp', 'cat-chef.webp', 1024, 1024, 'A chef carving at a buffet station while guests serve themselves at an evening event'),
   'where_title': 'Across Abu Dhabi, city and islands.',
   'groups': [
@@ -3094,7 +3162,8 @@ CATER_AREAS = {
   'faqs': [
     ('Do you cater in Abu Dhabi?', 'Yes. We cater corporate events, weddings, university events and large gatherings across Abu Dhabi, including Khalifa City, Mussafah, Al Reem and Yas Island.'),
     ('Can you cater a wedding in Abu Dhabi?', "Yes. Share your date, venue and guest numbers early and we'll build a menu and delivery plan around your event. Check first whether your venue allows outside catering."),
-    ('How early should I book catering in Abu Dhabi?', 'As early as you can. Abu Dhabi is the longest journey from our kitchen, so earlier notice makes it easier to plan the menu, transport and setup.'),
+    ('Do you cater corporate events and meetings in Abu Dhabi?', 'Yes. We cater conferences, launches, team days, working lunches and training days across Abu Dhabi, with a buffet setup or food delivered ready to serve.'),
+    ('How early should I book catering in Abu Dhabi?', 'As early as you can. Abu Dhabi is a longer drive from our kitchen, so earlier notice makes it easier to plan the menu, transport and setup.'),
     ('How is catering in Abu Dhabi priced?', 'Every quote is custom, based on your headcount, menu, service style and location. Send your date, venue and headcount for a price.'),
     ('Is your catering halal?', 'Yes. All our catering menus are 100% halal.'),
   ],
@@ -3171,6 +3240,20 @@ CATER_AREAS = {
  },
 }
 
+def services_section(c, eyebrow):
+    """Optional block of query-matched service descriptions, each linking to the page that goes deeper."""
+    if not c.get('services'):
+        return ''
+    items = ''.join(f'<div class="reason"><h3>{h}</h3><p>{t}</p></div>' for h, t in c['services'])
+    return f'''<section class="sec sec--tint" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">{eyebrow}</p><h2 class="h2" id="services-title">{c['services_title']}</h2>
+      <p class="lede">{c.get('services_lede', '')}</p></div>
+    <div class="reasons">{items}</div>
+  </div>
+</section>
+'''
+
 def page_cater_area(slug):
     c = CATER_AREAS[slug]
     path = f'/catering/{slug}/'
@@ -3188,11 +3271,12 @@ def page_cater_area(slug):
     groups = ''.join(f'<div class="place-group"><h3>{I[ico]}{title}</h3><ul>' + ''.join(f'<li>{I["tick"]}<span>{x}</span></li>' for x in items) + '</ul></div>'
                      for ico, title, items in c['groups'])
     wa = f'{WA}?text=' + quote(f"Hi Messify, I'd like a catering quote for an event in {c['name']}.")
+    services = services_section(c, f"Catering services in {c['name']}")
     body = f'''<section class="sec sec--first">
   <div class="wrap split">
     <div>
       {cr}
-      <p class="kicker rise">Catering in {c['name']}</p>
+      <p class="kicker rise">{c.get('kicker', 'Catering in ' + c['name'])}</p>
       <h1 class="h2 rise">{c['h1']}</h1>
       <p class="lede rise">{c['lede']}</p>
       <div class="actions">
@@ -3216,6 +3300,7 @@ def page_cater_area(slug):
     <div class="events">{ev}</div>
   </div>
 </section>
+{services}
 
 <section class="sec sec--tint" aria-labelledby="where-title">
   <div class="wrap">
@@ -3581,9 +3666,9 @@ CATER_TYPES = {
  'corporate-events': {
   'kind': 'event', 'name': 'Corporate event catering', 'short': 'Corporate events', 'icon': 'case', 'img': 0, 'form': 'Corporate event',
   'card': 'Conferences, launches, team days, annual parties and award nights.',
-  'title': 'Corporate Event Catering in Dubai & the UAE | Messify',
-  'desc': 'Corporate event catering in Dubai and the UAE: conferences, launches, team days, annual parties and award nights. Custom halal menus and buffet setups.',
-  'kicker': 'Corporate event catering', 'h1': 'Corporate event catering, at any scale.',
+  'title': 'Corporate Catering in Dubai: Events & Conferences | Messify',
+  'desc': 'Corporate event catering in Dubai and the UAE: conferences, launches, team days and year-end parties. Buffet setups, custom menus and company invoices.',
+  'kicker': 'Corporate catering company · Dubai &amp; UAE', 'h1': 'Corporate event catering in Dubai, at any scale.',
   'lede': "From a 40-person team day to a conference for several hundred, we cater corporate events across Dubai, Sharjah, Abu Dhabi and the rest of the UAE. Every menu is custom and 100% halal, quoted by headcount, with buffet setups at your venue.",
   'facts': [('5,000+', 'meals a day of kitchen capacity'), ('100%', 'halal, custom menus'), ('Buffet', 'setups at your venue')],
   'offers': [
@@ -3597,7 +3682,8 @@ CATER_TYPES = {
   'plan_title': 'What makes corporate catering go smoothly.',
   'plan': '''<p>Corporate events are planned around an agenda, so the food has to be too. Tell us the <b>serving times</b>, not just the start time: a conference might need breakfast at 8:30, a coffee break at 10:45 and lunch at 1 PM. We build the menu and delivery around those times.</p>
 <p>Give us a realistic headcount, including speakers, staff and guests, and collect dietary needs with your registrations. Make sure at least one main dish is vegetarian. If your venue is an office tower, check whether it needs a delivery pass, a service lift booking or a loading bay slot.</p>
-<p>For a full walkthrough, read our <a href="/guides/corporate-event-catering-checklist/">corporate event catering checklist</a>.</p>''',
+<p>Choosing a corporate catering company in Dubai? Ask for a written quote that lists the menu, what is included (delivery, setup, staff and equipment), VAT and the deadline for final numbers, and check the caterer can issue a tax invoice to your company. Our guide to <a href="/guides/catering-cost-dubai/">corporate and office catering costs</a> shows how to compare quotes.</p>
+<p>For a full walkthrough, read our <a href="/guides/corporate-event-catering-checklist/">corporate event catering checklist</a>. Need lunch for a single meeting rather than an event? See <a href="/catering/business-meetings/">office and meeting catering</a>.</p>''',
   'menu': [('To start', ['Breakfast spreads for early sessions', 'Savoury bites and sandwiches', 'Fresh salads']),
            ('Mains', ['Biryani, curries and grills', 'Pasta bakes and Continental mains', 'Arabic rice and grills', 'A vegetarian main every time']),
            ('To finish', ['Desserts and sweet bites', 'Fruit', 'Tea, coffee and juices'])],
@@ -3607,16 +3693,18 @@ CATER_TYPES = {
     ('Can you invoice our company?', 'Yes. Share your company details when you request a quote, and tell us if your finance team needs anything specific on the invoice.'),
     ('How far ahead should we book corporate catering?', 'Two to three weeks is comfortable for most events, and earlier for large events and the busy months from October to April.'),
     ('Which emirates do you cover for corporate events?', 'Dubai, Sharjah, Ajman, Abu Dhabi, Ras Al Khaimah, Umm Al Quwain and Fujairah.'),
+    ('Do you also do office catering in Dubai?', 'Yes. Alongside events, we cater team lunches, business meetings, workshops and training days at offices across Dubai, timed to your break.'),
+    ('What does a corporate catering quote include?', 'The menu dish by dish, the price per person and the total, and whether delivery, buffet setup, serving staff and equipment are included. Ask us for anything your finance team needs on the invoice.'),
   ],
   'guides': ['/guides/corporate-event-catering-checklist/', '/guides/how-much-food-per-person-catering/', '/guides/catering-cost-dubai/'],
  },
  'business-meetings': {
   'kind': 'event', 'name': 'Business meeting catering', 'short': 'Business meetings', 'icon': 'cup', 'img': 2, 'form': 'Business meeting or office lunch',
   'card': 'Working lunches, board meetings, workshops and training days.',
-  'title': 'Meeting & Office Lunch Catering in Dubai | Messify',
-  'desc': 'Catering for business meetings, working lunches, board meetings, workshops and training days in Dubai and the UAE. Custom halal menus by headcount.',
-  'kicker': 'Business meeting catering', 'h1': 'Meeting and office lunch catering in Dubai.',
-  'lede': "Working lunches, board meetings, client workshops and training days. We deliver food that is easy to eat around a meeting table, timed to your break, with custom 100% halal menus quoted by headcount.",
+  'title': 'Office & Business Meeting Catering in Dubai | Messify',
+  'desc': 'Office catering in Dubai for business meetings, working lunches, board meetings and training days. Delivered for your break, custom menus by headcount.',
+  'kicker': 'Office catering · Meeting catering', 'h1': 'Office and business meeting catering in Dubai.',
+  'lede': "Office lunch catering, working lunches, board meetings, client workshops and training days. We deliver meeting catering that is easy to eat around the table, timed to your break, to offices across Dubai and the UAE, with custom 100% halal menus quoted by headcount.",
   'facts': [('On time', 'for your break, not before'), ('100%', 'halal menus'), ('Custom', 'menus, by headcount')],
   'offers': [
     ('cup', 'Working lunches', 'Food that is easy to eat at the table, so the meeting can keep going.'),
@@ -3629,7 +3717,8 @@ CATER_TYPES = {
   'plan_title': 'Meeting food that works around the meeting.',
   'plan': '''<p>Meeting food has one job: keep people going without stopping the meeting. Choose dishes that are easy to eat with a fork or by hand, avoid anything messy for client-facing meetings, and keep heavy dishes for after the session rather than before it.</p>
 <p>Tell us the time of the break and the room. We aim to arrive shortly before, so the food is ready when people are, not sitting out through the first agenda item. For full-day workshops, a light breakfast, a mid-morning break and a proper lunch keeps energy up better than one large meal.</p>
-<p>If your team needs lunch every day rather than for one meeting, a meal plan is simpler: see <a href="/guides/office-lunch-delivery-silicon-oasis/">office lunch delivery in Silicon Oasis</a>.</p>''',
+<p>We cater offices in Business Bay, Downtown and DIFC, JLT and Media City, Al Barsha, Dubai Silicon Oasis, Jebel Ali and JAFZA, DIP and Dubai South, and in Sharjah and Abu Dhabi. Check whether your building needs a delivery pass or a service lift booking, and send it with your order.</p>
+<p>Wondering what office catering costs? Our guide to <a href="/guides/catering-cost-dubai/">office and event catering prices in Dubai</a> explains per-person pricing. If your team needs lunch every day rather than for one meeting, a meal plan is simpler: see <a href="/guides/office-lunch-delivery-silicon-oasis/">office lunch delivery in Silicon Oasis</a>.</p>''',
   'menu': [('Easy to eat', ['Wraps and sandwiches', 'Salads and bowls', 'Savoury bites']),
            ('Hot lunch', ['Rice dishes and curries', 'Grilled chicken and sides', 'Pasta and Continental dishes', 'A vegetarian main every time']),
            ('Breaks', ['Pastries and breakfast items', 'Fruit and sweet bites', 'Tea, coffee and juices'])],
@@ -3638,17 +3727,19 @@ CATER_TYPES = {
     ('What food works best for a working lunch?', 'Dishes that are easy to eat at the table: wraps, salads, bowls and rice dishes, with a vegetarian option. We help you pick.'),
     ('Do you cater full-day workshops and training?', 'Yes. We can plan breakfast, a mid-morning break and lunch around your schedule.'),
     ('Can you set up a buffet in our meeting room?', 'Yes. We can lay out a buffet in your meeting room or pantry if there is space for a table.'),
+    ('Do you provide office catering across Dubai?', 'Yes. We cater offices in Business Bay, DIFC, JLT, Al Barsha, Silicon Oasis, Jebel Ali, DIP and Dubai South, and in other emirates with more notice.'),
+    ('How is office catering priced?', 'Per person, based on the menu and whether you want food delivered ready to serve or a buffet laid out. Delivered lunches cost less than a full setup. Send your headcount and break time for a quote.'),
     ('Is your food halal?', 'Yes. All our catering menus are 100% halal.'),
   ],
-  'guides': ['/guides/corporate-event-catering-checklist/', '/guides/how-much-food-per-person-catering/', '/guides/buffet-vs-plated-catering/'],
+  'guides': ['/guides/catering-cost-dubai/', '/guides/corporate-event-catering-checklist/', '/guides/how-much-food-per-person-catering/'],
  },
  'weddings': {
   'kind': 'event', 'name': 'Wedding catering', 'short': 'Weddings', 'icon': 'rings', 'img': 1, 'form': 'Wedding',
   'card': 'Nikah, receptions, walima, mehndi and henna nights, built around your guest list.',
-  'title': 'Wedding Catering in Dubai & the UAE | Messify',
-  'desc': 'Wedding catering in Dubai and across the UAE: nikah, receptions, walima, mehndi and henna nights. Custom halal menus and full buffet setups.',
-  'kicker': 'Wedding catering', 'h1': 'Wedding catering, built around your guest list.',
-  'lede': "Nikah, reception, walima, mehndi or henna night: we cater weddings across the UAE with generous, custom menus, 100% halal, and full buffet setups at your venue or home. Every quote is built around your guest numbers.",
+  'title': 'Wedding Catering Services in Dubai & the UAE | Messify',
+  'desc': 'Wedding catering services in Dubai and the UAE: buffet catering for nikah, walima, mehndi, receptions and Indian weddings. Custom menus by guest count.',
+  'kicker': 'Wedding catering services', 'h1': 'Wedding catering in Dubai, built around your guest list.',
+  'lede': "Nikah, reception, walima, mehndi, henna night or an Indian wedding: we cater weddings across Dubai and the UAE with generous, custom menus, 100% halal, and a full wedding buffet set up at your venue or home. Every quote is built around your guest numbers.",
   'facts': [('5,000+', 'meals a day of kitchen capacity'), ('100%', 'halal menus'), ('Buffet', 'setups at your venue')],
   'offers': [
     ('rings', 'Nikah and reception', 'The main celebration, with a full buffet sized to your guest list.'),
@@ -3656,7 +3747,7 @@ CATER_TYPES = {
     ('party', 'Mehndi and henna nights', 'Lively menus for the night before, often for a separate crowd.'),
     ('users', 'Separate halls', 'Separate menus, timings and service for men\'s and women\'s halls.'),
     ('home', 'Weddings at home', 'Buffets set up in villas, gardens and majlis.'),
-    ('star', 'Engagements', 'Smaller celebrations with the same care as the big day.'),
+    ('star', 'Indian weddings', 'Biryani, curries, paneer, dal and breads with Indian sweets, plus vegetarian menus for the sangeet or mehndi.'),
   ],
   'plan_title': 'Planning wedding food, without the stress.',
   'plan': '''<p>Start with your venue: many hotels in the UAE only allow their own kitchens, while halls, gardens and family homes usually give you freedom to choose your caterer. Then agree a realistic guest number with both families, because the number who arrive is often different from the invitation list.</p>
@@ -3671,6 +3762,9 @@ CATER_TYPES = {
     ('Can you cater a wedding at a hotel?', 'Many hotels only allow their own catering, so check with your venue first. Halls, gardens and homes usually allow outside caterers.'),
     ('How early should we book wedding catering?', 'Once your venue and date are confirmed, ideally a few months ahead for a large wedding, and earlier for the busy season from October to April.'),
     ('Do you cater mehndi, henna nights and walima?', 'Yes. Tell us every event in your wedding and we will quote them together.'),
+    ('Do you cater Indian weddings in Dubai?', 'Yes. We cook Indian wedding menus, from biryani, curries and paneer dishes to breads and Indian sweets, and fully vegetarian menus for any of the functions.'),
+    ('Do you do wedding buffet catering?', 'Yes. We set up the full wedding buffet at your venue or home, with chafing dishes and serving ware, sized to your guest list.'),
+    ('Do you cater engagements?', 'Yes. Engagements and smaller family celebrations get the same custom menus and buffet setup as the wedding itself.'),
   ],
   'guides': ['/guides/wedding-catering-checklist-uae/', '/guides/how-much-food-per-person-catering/', '/guides/buffet-vs-plated-catering/'],
  },
@@ -3709,10 +3803,10 @@ CATER_TYPES = {
  'birthday-parties': {
   'kind': 'event', 'name': 'Birthday party catering', 'short': 'Birthday parties', 'icon': 'cake', 'img': 2, 'form': 'Birthday party',
   'card': 'Kids\' parties, milestone birthdays and themed parties, at home or at a venue.',
-  'title': 'Birthday Party Catering in Dubai & the UAE | Messify',
-  'desc': 'Birthday party catering in Dubai and the UAE: kids\' parties, milestone birthdays and themed parties at home or a venue. Custom halal menus by headcount.',
-  'kicker': 'Birthday party catering', 'h1': 'Birthday party catering, sorted.',
-  'lede': "Kids' parties, a 30th, a 50th or a themed party: we cater birthdays at home or at your venue across the UAE, with custom 100% halal menus, food children actually eat, and a buffet setup if you want one.",
+  'title': 'Birthday Party Catering in Dubai: Kids & Adults | Messify',
+  'desc': 'Birthday party catering in Dubai and the UAE: kids\' parties, milestone birthdays and themed parties at home or a venue. Party food and buffets by headcount.',
+  'kicker': 'Birthday &amp; kids\' party catering', 'h1': 'Birthday party catering in Dubai, for kids and grown-ups.',
+  'lede': "Kids' birthday parties, a 30th, a 50th or a themed party: we cater birthdays at home or at your venue across Dubai and the UAE, with party food children actually eat, a proper menu for the adults, custom 100% halal menus and a buffet setup if you want one.",
   'facts': [('Kids', 'and grown-up menus'), ('100%', 'halal menus'), ('Buffet', 'setups at home or a venue')],
   'offers': [
     ('cake', 'Kids\' birthday parties', 'Simple, child-friendly food, plus something proper for the parents.'),
@@ -3731,6 +3825,8 @@ CATER_TYPES = {
            ('Party extras', ['Savoury bites', 'Desserts and sweet bites', 'Juices and soft drinks'])],
   'faqs': [
     ('Do you cater kids\' birthday parties?', 'Yes. We plan simple, child-friendly food for the children and a proper menu for the adults.'),
+    ('What food should I order for a kids\' party?', 'Mild pasta, chicken dishes, mini sandwiches and finger food for the children, fruit and a dessert, and a main meal such as biryani or grills for the parents. Serve before the games and cake.'),
+    ('Do you cater birthday parties at home in Dubai?', 'Yes. We deliver to villas and flats across Dubai and lay out the buffet in your space. Book the service lift and tell building security about the delivery if you need to.'),
     ('Do you make birthday cakes?', 'Tell us in your enquiry if you need a cake and the team will confirm what we can provide. Many families order the cake separately.'),
     ('Can you cater a Halloween or themed party?', 'Yes. Tell us the theme and headcount, and we will build a menu of bites or a buffet to fit.'),
     ('How much food do I need for a birthday party?', 'For a full meal, plan about 150 g of rice, 175 g of meat, chicken or fish, 100 g of vegetable dishes, a salad and a dessert per adult, with children under 10 counted as half.'),
@@ -3963,6 +4059,7 @@ def page_cater_type(slug):
     guides = [g for g in CATERING_GUIDES if g[0] in t['guides']]
     wa = f'{WA}?text=' + quote(f"Hi Messify, I'd like a quote for {t['name'].lower()}.")
     other_kind = 'occasion' if t['kind'] == 'event' else 'event'
+    services = services_section(t, t['services_eyebrow'] if t.get('services') else '')
     body = f'''<section class="sec sec--first">
   <div class="wrap split">
     <div>
@@ -3987,6 +4084,7 @@ def page_cater_type(slug):
     <div class="events">{offers}</div>
   </div>
 </section>
+{services}
 
 <section class="sec sec--tint" aria-labelledby="plan-title">
   <div class="wrap split split--top">

@@ -314,16 +314,24 @@
     });
   });
 
-  /* ---------- Seasonal promo strip: gone after its date, counts down the days ---------- */
-  var promo = $('[data-promo]');
-  if (promo) {
-    var now = Date.now(), until = Date.parse(promo.dataset.until), ev = Date.parse(promo.dataset.event);
-    if (until && now >= until) { promo.remove(); document.body.classList.remove('has-promo'); }
-    else if (ev && now < ev) {
-      var d = Math.ceil((ev - now) / 86400000), c = $('[data-promo-count]', promo);
-      if (c && d > 1) c.textContent = ' ' + d + ' days to go.';
+  /* ---------- Seasonal promo strips: one at a time, by date (UAE), counts down the days ---------- */
+  var promos = [].slice.call(document.querySelectorAll('[data-promo]'));
+  if (promos.length) {
+    var now = Date.now(), shown = null;
+    promos.forEach(function (p) {
+      var from = Date.parse(p.dataset.from) || 0, until = Date.parse(p.dataset.until) || Infinity;
+      if (!shown && now >= from && now < until) { shown = p; p.hidden = false; }
+      else p.remove();
+    });
+    document.body.classList.toggle('has-promo', !!shown);
+    if (shown) {
+      var ev = Date.parse(shown.dataset.event || '');
+      if (ev && now < ev) {
+        var d = Math.ceil((ev - now) / 86400000), c = $('[data-promo-count]', shown);
+        if (c && d > 1) c.textContent = ' ' + d + ' days to go.';
+      }
+      shown.addEventListener('click', function () { if (typeof window.gtag === 'function') window.gtag('event', 'promo_click', { promo: shown.dataset.promo, page_path: location.pathname }); });
     }
-    promo.addEventListener('click', function () { if (typeof window.gtag === 'function') window.gtag('event', 'promo_click', { promo: 'national_day', page_path: location.pathname }); });
   }
 
   /* ---------- Catering quote bar (phones) ---------- */
