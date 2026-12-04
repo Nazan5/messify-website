@@ -3659,7 +3659,7 @@ CATER_IMGS = [
 ]
 
 FORM_TYPES = ['Corporate event', 'Business meeting or office lunch', 'Wedding', 'Family gathering', 'Birthday party', 'University event',
-              'Iftar or Ramadan event', 'Eid', 'Diwali', 'Christmas or year-end party', 'National Day', 'Buffet setup', 'Bulk catering', 'Other']
+              'Iftar or Ramadan event', 'Eid', 'Diwali', 'Christmas or year-end party', 'New Year party', 'National Day', 'Buffet setup', 'Bulk catering', 'Other']
 
 CATER_TYPES = {
  # ------------------------------------------------ by event
@@ -3965,44 +3965,86 @@ CATER_TYPES = {
  },
  'christmas-year-end-parties': {
   'kind': 'occasion', 'name': 'Christmas and year-end party catering', 'short': 'Christmas and year-end', 'icon': 'gift', 'img': 1, 'form': 'Christmas or year-end party',
-  'card': 'Office year-end parties, Christmas lunches, festive dinners and New Year gatherings.',
-  'title': 'Christmas & Year-End Party Catering in Dubai | Messify',
-  'desc': 'Christmas and year-end party catering in Dubai and the UAE: office parties, festive lunches, Thanksgiving-style dinners and New Year gatherings. Halal menus.',
-  'kicker': 'Christmas and year-end catering', 'h1': 'Christmas and year-end party catering.',
-  'lede': "Office year-end parties, Christmas lunches, Thanksgiving-style dinners with friends and New Year gatherings. We cater the festive season across the UAE with custom 100% halal menus and buffet setups, quoted by headcount.",
-  'facts': [('Nov–Jan', 'the festive season'), ('100%', 'halal menus'), ('Buffet', 'setups at your venue')],
+  'card': 'Office Christmas parties, Christmas lunch and dinner at home, and year-end parties.',
+  'title': 'Christmas Catering in Dubai: Party, Lunch & Dinner | Messify',
+  'desc': 'Christmas catering in Dubai and the UAE: office Christmas parties, Christmas lunch, Christmas dinner at home and year-end parties. Festive buffets per person.',
+  'kicker': 'Christmas catering · Dubai &amp; UAE', 'h1': 'Christmas catering in Dubai, from the office party to dinner at home.',
+  'lede': "Office Christmas parties, a Christmas lunch for the team, Christmas dinner at home and year-end parties. We cater the festive season across Dubai and the UAE with festive buffets and custom 100% halal menus, set up at your office, home or venue and priced per person. Christmas Day is Friday 25 December this year, and the weeks before it book up first.",
+  'facts': [('25 Dec', 'Christmas Day 2026 is a Friday'), ('1 day', 'minimum notice: no same-day orders'), ('Buffet', 'setups at your office or home')],
   'offers': [
-    ('gift', 'Office year-end parties', 'A festive buffet to thank your team for the year.'),
-    ('home', 'Christmas lunches and dinners', 'Festive menus for family and friends at home.'),
-    ('users', 'Thanksgiving and Friendsgiving', 'Roast-style dinners for expat friends and families in late November.'),
-    ('star', 'New Year gatherings', 'Bites and buffets for New Year\'s Eve and New Year parties.'),
-    ('case', 'Client appreciation events', 'End-of-year events for clients and partners.'),
-    ('serve', 'Buffet setups', 'Festive buffets laid out at your office, home or venue.'),
+    ('gift', 'Office Christmas parties', 'A festive buffet lunch or evening party to thank your team for the year.'),
+    ('cup', 'Christmas lunch catering', 'A Christmas lunch delivered to the office and timed to your break.'),
+    ('home', 'Christmas dinner at home', 'Roasts, sides and desserts for family and friends, ready to serve.'),
+    ('users', 'Year-end parties', 'Inclusive year-end celebrations for mixed teams.'),
+    ('case', 'Client appreciation events', 'End-of-year breakfasts, lunches and receptions for clients and partners.'),
+    ('serve', 'Festive buffet setups', 'A full festive buffet laid out at your office, home or venue.'),
   ],
-  'plan_title': 'Book the festive season early.',
-  'plan': '''<p>The festive season is the busiest time of year for events in the UAE: the cooler weather, year-end parties, National Day on 2 and 3 December, Christmas and New Year all fall within a few weeks. Office parties tend to cluster in the first three weeks of December, so book as soon as your date is set.</p>
-<p>Our menus are 100% halal. For a festive feel, think roasts, Continental and Italian dishes alongside the Indian and Arabic favourites your team already loves, and finish with desserts. If you want a specific dish, such as a roast turkey for a Thanksgiving or Christmas dinner, ask in your enquiry and we will confirm what we can do.</p>
-<p>Planning the office party? See our <a href="/guides/office-year-end-party-catering/">guide to catering an office year-end party</a>.</p>''',
+  'services_eyebrow': 'Christmas catering in Dubai',
+  'services_title': 'Christmas party, lunch and dinner catering.',
+  'services_lede': 'Four ways teams and families book us for Christmas. Each is delivered ready to serve or set up as a full buffet.',
+  'services': [
+    ('Christmas party catering', 'Office and house parties with a festive buffet, or canapés and bites for a standing crowd. For formats your team will enjoy, see our <a href="/guides/office-christmas-party-ideas-dubai/">office Christmas party ideas</a>.'),
+    ('Christmas lunch catering', 'Christmas Day is a working day for many UAE companies, so team Christmas lunches usually run in the week before or on Christmas Eve, Thursday 24 December. We time delivery to your break.'),
+    ('Christmas dinner catering', 'Christmas dinner at home in Dubai: roasts, sides, a vegetarian main and dessert, delivered ready to serve or laid out as a buffet. Our <a href="/guides/christmas-dinner-party-at-home-dubai/">guide to Christmas dinner at home</a> covers quantities and timing.'),
+    ('Year-end party catering', 'Not everyone on your team celebrates Christmas, so many companies hold a year-end party instead. See our <a href="/guides/office-year-end-party-catering/">guide to catering an office year-end party</a>.'),
+  ],
+  'plan_title': 'Book Christmas catering early.',
+  'plan': '''<p>December is the busiest month for events in the UAE. Christmas Day falls on Friday 25 December 2026 and is not a public holiday here, so office Christmas parties cluster in the weeks of 14 and 21 December, and family Christmas dinners are spread across Christmas Eve, Christmas Day and the weekend of 26 and 27 December. Popular dates go first, so book as soon as yours is set.</p>
+<p>Our menus are 100% halal. For a festive feel, think roast chicken and other roasts, Continental and Italian dishes alongside the Indian and Arabic favourites your guests already love, and festive desserts. If you want a specific dish, such as a whole roast turkey, ask in your enquiry and we will confirm what we can do.</p>
+<p>Planning New Year as well? See <a href="/catering/new-years-eve/">New Year's Eve catering</a>.</p>''',
   'menu': [('To start', ['Canapés and savoury bites', 'Soups and salads']),
-           ('Festive mains', ['Roast chicken and roasts', 'Continental and Italian mains', 'Biryani, grills and curries', 'Vegetarian mains']),
+           ('Festive mains', ['Roast chicken and other roasts', 'Roast potatoes, vegetables and gravy', 'Continental and Italian mains', 'Biryani, grills and curries', 'A vegetarian main every time']),
            ('To finish', ['Festive desserts and sweet bites', 'Hot chocolate, tea, coffee and juices'])],
   'faqs': [
-    ('When should we book a year-end office party?', 'As soon as your date is set. December is the busiest month for events in the UAE, and the first three weeks fill up first.'),
-    ('Is your Christmas menu halal?', 'Yes. All our catering menus are 100% halal.'),
-    ('Can you cater a Thanksgiving dinner?', 'Yes, we cater Thanksgiving-style dinners. If you want a specific dish such as roast turkey, ask in your enquiry and we will confirm.'),
-    ('Do you cater New Year parties?', 'Yes. We cater New Year gatherings at homes and venues. Tell us your timing early, because the night is in high demand.'),
-    ('How much food do we need for an office party?', 'For a full buffet, plan about 150 g of rice, 175 g of mains, 100 g of vegetable dishes, a salad and a dessert per guest. For a drinks-and-bites party, around 10 to 12 bites per guest.'),
+    ('Is Christmas a public holiday in the UAE?', 'No. Christmas Day, Friday 25 December 2026, is a working day for most companies, so office Christmas lunches usually happen in the week before or on Christmas Eve.'),
+    ('When should we book Christmas party catering?', 'As soon as your date is set. The weeks of 14 and 21 December are the busiest of the year for office parties in the UAE. We need at least one day\'s notice and do not take same-day orders.'),
+    ('Can you cater Christmas dinner at home in Dubai?', 'Yes. We deliver roasts, sides, a vegetarian main and desserts ready to serve, or lay out a full buffet in your home.'),
+    ('Can you make a roast turkey?', 'Ask in your enquiry with your date and headcount and we will confirm. Roast chicken and other roasts are always available.'),
+    ('Is your Christmas menu halal?', 'Yes. All our catering menus are 100% halal, so everyone at a mixed party can eat everything.'),
+    ('How much food do we need for a Christmas party?', 'For a full buffet, plan about 150 g of rice or potatoes, 175 g of meat or chicken, 100 g of vegetable dishes, a salad and a dessert per guest. For canapés only, around 10 to 12 bites per guest for two hours.'),
   ],
-  'guides': ['/guides/office-year-end-party-catering/', '/guides/uae-event-catering-calendar/', '/guides/how-much-food-per-person-catering/'],
+  'guides': ['/guides/christmas-dinner-party-at-home-dubai/', '/guides/office-christmas-party-ideas-dubai/', '/guides/office-year-end-party-catering/'],
+ },
+ 'new-years-eve': {
+  'kind': 'occasion', 'name': "New Year's Eve catering", 'short': "New Year's Eve", 'icon': 'star', 'img': 2, 'form': 'New Year party',
+  'card': "New Year's Eve parties at home, villa and rooftop gatherings, and New Year's Day brunch.",
+  'title': "New Year's Eve Catering Dubai: Party Food & Buffet | Messify",
+  'desc': "New Year's Eve catering in Dubai and the UAE: canapés, party food and buffets for NYE parties at home or a venue, and New Year's Day brunch. Book early.",
+  'kicker': 'New Year catering', 'h1': "New Year's Eve catering in Dubai.",
+  'lede': "New Year's Eve parties at home, villa and rooftop gatherings, and New Year's Day brunch. We cater New Year across Dubai and the UAE with canapés, party food and full buffets, custom 100% halal menus priced per person. 31 December is one of the busiest nights of the year and roads around the fireworks close early, so book as soon as your plans are set.",
+  'facts': [('31 Dec', "New Year's Eve is a Thursday"), ('1 day', 'minimum notice: no same-day orders'), ('Bites', 'or a full dinner buffet')],
+  'offers': [
+    ('home', 'House parties', "A dinner buffet early in the evening, then bites and desserts towards midnight."),
+    ('star', 'Fireworks-viewing parties', 'Food guests can eat standing up on a balcony, terrace or rooftop.'),
+    ('party', 'Villa and garden gatherings', 'Buffets laid out outdoors while the evenings are cool.'),
+    ('case', 'Office New Year events', 'Lunches to welcome the team back in the first week of January.'),
+    ('cup', "New Year's Day brunch", 'A late, relaxed brunch on 1 January, a public holiday in the UAE.'),
+    ('serve', 'Buffet setups', 'Chafing dishes and a full buffet line at your home or venue.'),
+  ],
+  'plan_title': "Planning food for New Year's Eve in Dubai.",
+  'plan': '''<p><b>Delivery timing matters most.</b> On New Year's Eve, roads around Downtown Dubai, Business Bay, Dubai Marina, Palm Jumeirah and other fireworks spots usually close from the afternoon, and traffic builds across the city. We plan delivery for the early afternoon to those areas and choose dishes that hold well, so tell us your exact building, parking and how guests' food will be kept warm.</p>
+<p><b>Dinner, then bites.</b> If guests arrive at 8 PM and stay past midnight, they expect a proper meal. Serve dinner by 9 or 10 PM, then bring out desserts, sweet bites and hot drinks around midnight. A party with canapés only needs about 10 to 12 bites per guest.</p>
+<p>Our <a href="/guides/new-years-eve-party-food-dubai/">New Year's Eve party food guide</a> has a timeline for the night, quantities and a checklist.</p>''',
+  'menu': [('Canapés and bites', ['Savoury canapés and mini sandwiches', 'Samosas, kebabs and pastries', 'Mezze, dips and breads']),
+           ('Dinner buffet', ['Roasts and grills', 'Biryani and rice dishes', 'Continental and Italian mains', 'A vegetarian main every time']),
+           ('Around midnight', ['Desserts and sweet bites', 'Fruit', 'Hot chocolate, tea, coffee and juices'])],
+  'faqs': [
+    ("Do you cater New Year's Eve parties at home in Dubai?", 'Yes. We cater house parties, villa and rooftop gatherings with canapés, party food or a full buffet, delivered ready to serve or set up in your home.'),
+    ("When should I book New Year's Eve catering?", "As early as you can. 31 December is one of the busiest nights of the year. We need at least one day's notice and do not take same-day orders, but New Year's Eve slots fill well before that."),
+    ("Can you deliver to Downtown or the Marina on New Year's Eve?", 'Yes, but roads near the fireworks usually close from the afternoon, so we deliver early and plan dishes that hold well. Send your exact building and parking details with your enquiry.'),
+    ("How much food do I need for a New Year's Eve party?", 'For a dinner party, plan about 150 g of rice or potatoes, 175 g of meat or chicken, 100 g of vegetable dishes and a dessert per guest, plus a few sweet bites at midnight. For canapés only, around 10 to 12 bites per guest.'),
+    ("Do you cater New Year's Day brunch?", "Send your headcount and serving time and we'll confirm availability for 1 January, a public holiday in the UAE when a late brunch at home is a popular plan."),
+  ],
+  'guides': ['/guides/new-years-eve-party-food-dubai/', '/guides/how-much-food-per-person-catering/', '/guides/party-catering-at-home-dubai/'],
  },
  'national-day': {
   'kind': 'occasion', 'name': 'UAE National Day catering', 'short': 'National Day', 'icon': 'flag', 'img': 0, 'form': 'National Day',
   'card': 'Eid Al Etihad celebrations for offices, schools, communities and families.',
-  'title': 'National Day Catering Dubai 2026 | Eid Al Etihad | Messify',
-  'desc': 'National Day catering in Dubai and the UAE for 2 December 2026: office celebrations, majlis hospitality and family gatherings. Emirati-inspired, 100% halal menus. Book now.',
+  'title': 'National Day Catering in Dubai | Eid Al Etihad | Messify',
+  'desc': 'National Day catering in Dubai for Eid Al Etihad on 2 December: office celebrations, majlis hospitality and family gatherings. Emirati-inspired menus.',
   'kicker': 'UAE National Day catering', 'h1': 'UAE National Day catering for Eid Al Etihad.',
-  'lede': "Eid Al Etihad is on 2 December. Most offices celebrate in the last working days before the holiday, so send your date and headcount now. We cater National Day lunches, majlis hospitality and family gatherings across the UAE with Arabic and Emirati-inspired menus, 100% halal, quoted by headcount.",
-  'facts': [('2–3 Dec', 'Eid Al Etihad 2026 holiday'), ('1 day', 'minimum notice: no same-day orders'), ('100%', 'halal, custom menus')],
+  'lede': "Eid Al Etihad, UAE National Day, is celebrated on 2 December every year. Most offices celebrate in the last working days before the holiday, so send your date and headcount early. We cater National Day lunches, majlis hospitality and family gatherings across the UAE with Arabic and Emirati-inspired menus, 100% halal, quoted by headcount.",
+  'facts': [('2 Dec', 'Eid Al Etihad, every year'), ('1 day', 'minimum notice: no same-day orders'), ('100%', 'halal, custom menus')],
   'offers': [
     ('flag', 'Office celebrations', 'National Day lunches for teams, usually in the days before the holiday.'),
     ('users', 'Community events', 'Food for community and residents\' celebrations.'),
@@ -4127,6 +4169,245 @@ def page_cater_type(slug):
   </div>
 </section>'''
     render(page, body)
+
+# ---------------------------------------------------------------- December guides
+DEC_DATE = '2026-12-04'
+CATERING_GUIDES += [
+    ('/guides/christmas-dinner-party-at-home-dubai/', 'Christmas dinner or a party at home in Dubai',
+     'Which day to celebrate, a menu everyone can eat, how much food per guest, timing and when to book catering.'),
+    ('/guides/office-christmas-party-ideas-dubai/', 'Office Christmas party ideas in Dubai',
+     'Eight formats for a team holiday party, Secret Santa, an inclusive menu and a four-week plan.'),
+    ('/guides/new-years-eve-party-food-dubai/', "New Year's Eve party food in Dubai",
+     'What to serve and when, quantities, road closures on the night and New Year\'s Day brunch.'),
+    ('/guides/thanksgiving-uae/', 'Thanksgiving in the UAE: dates and dinner',
+     'Thanksgiving dates for 2026 to 2028, Friendsgiving, a Thanksgiving menu in Dubai and how much to order.'),
+]
+
+def page_guide_christmas_home():
+    sections = '''
+    <h2>Pick the day</h2>
+    <p>Christmas Day 2026 is <b>Friday 25 December</b>. It is not a public holiday in the UAE, and the weekend here is Saturday and Sunday, so many people work on the day itself. Families and friends usually gather on one of three occasions:</p>
+    <ul>
+      <li><b>Christmas Eve, Thursday 24 December:</b> a dinner after work, often the main celebration for families with children.</li>
+      <li><b>The evening of Christmas Day:</b> a dinner once everyone has finished work.</li>
+      <li><b>The weekend of 26 and 27 December:</b> a long lunch for friends, with no work the next morning.</li>
+    </ul>
+    <p>Whichever you choose, set it early: the week of Christmas is one of the busiest of the year for caterers in the UAE, and many people travel from mid-December.</p>
+
+    <h2>A menu everyone can eat</h2>
+    <p>Most Christmas tables in Dubai mix nationalities, faiths and diets, so plan a menu that works for the whole table:</p>
+    <ul>
+      <li><b>One or two roasts:</b> roast chicken is the easy choice; a whole roast turkey is a centrepiece but needs ordering ahead.</li>
+      <li><b>Three or four sides:</b> roast potatoes or mash, roast vegetables, a green vegetable, stuffing and gravy.</li>
+      <li><b>A familiar dish</b> for guests who prefer it, such as a biryani or a pasta bake.</li>
+      <li><b>A vegetarian main,</b> not just the sides, such as a vegetable bake or a paneer dish.</li>
+      <li><b>Dessert:</b> a festive cake or pudding, plus fruit and sweet bites.</li>
+    </ul>
+    <p>Keep it halal and everyone can eat everything. Collect allergies and diets when you invite people, and label dishes on the table.</p>
+
+    <h2>How much food per guest</h2>
+    <table class="facts-table">
+      <tr><th scope="row">Roast meat or chicken</th><td>About 175 g cooked per adult (around 300 g per adult if buying a whole bird on the bone)</td></tr>
+      <tr><th scope="row">Potatoes or rice</th><td>About 150 g per adult</td></tr>
+      <tr><th scope="row">Vegetables</th><td>About 100 g per adult, across two or three dishes</td></tr>
+      <tr><th scope="row">Canapés before dinner</th><td>4 to 6 pieces per guest</td></tr>
+      <tr><th scope="row">Dessert</th><td>One portion per guest, plus fruit or sweet bites</td></tr>
+      <tr><th scope="row">Children under 10</th><td>Count as about half an adult</td></tr>
+    </table>
+    <p>For other events, our <a href="/guides/how-much-food-per-person-catering/">food per person calculator</a> does the maths for you.</p>
+
+    <h2>Timing on the day</h2>
+    <p>Tell your caterer when you want to <b>eat</b>, not when guests arrive. Allow an hour for drinks and canapés before dinner. Hot food is best eaten within two hours of being served, so keep dishes covered or warm, and put leftovers in the fridge as soon as the meal is over.</p>
+    <p>December evenings in Dubai are mild, so a dinner in the garden or on the terrace works well. Keep the buffet out of direct sun at lunch, and have a table with power nearby if dishes need to stay warm.</p>
+
+    <h2>Cook, cater or both</h2>
+    <p>Cooking a roast dinner for 15 people takes most of a day. Many hosts cater the mains and sides and make one thing themselves, often the dessert, so the table still feels personal. Catering delivered ready to serve costs less than a full buffet setup; a setup is worth it if you would rather not serve. See <a href="/guides/catering-cost-dubai/">how catering is priced</a>.</p>
+
+    <h2>Living in a flat?</h2>
+    <p>Tell building security about the delivery, book the service lift if needed, and clear a table for the food before it arrives. Our <a href="/guides/party-catering-at-home-dubai/">guide to party catering at home</a> covers space and setup in more detail.</p>
+
+    <h2>Book Christmas catering</h2>
+    <p>We cater Christmas lunches and dinners at home and office Christmas parties across Dubai and the UAE, with custom 100% halal menus delivered ready to serve or as a full buffet. See <a href="/catering/christmas-year-end-parties/">Christmas catering</a> and send your date, area, headcount and serving time for a quote. We need at least one day's notice, but Christmas dates fill well before that.</p>'''
+    faqs = [
+        ('Is Christmas a public holiday in the UAE?', 'No. Christmas Day, Friday 25 December 2026, is a working day for most companies, so many families celebrate on Christmas Eve, the evening of the 25th or the weekend of 26 and 27 December.'),
+        ('How much turkey or chicken do I need per person?', 'About 175 g of cooked meat per adult, which is roughly 300 g per adult if you are buying a whole bird on the bone. Count children under 10 as half.'),
+        ('Can I get Christmas dinner catered at home in Dubai?', 'Yes. Messify delivers roasts, sides, a vegetarian main and desserts ready to serve, or lays out a full buffet in your home. Ask in your enquiry if you want a whole roast turkey.'),
+        ('When should I book Christmas dinner catering?', 'As soon as your date is set. The week of Christmas is one of the busiest of the year, and many caterers fill up by mid-December.'),
+        ('What should a vegetarian guest eat at Christmas dinner?', 'Plan a proper vegetarian main, such as a vegetable bake or a paneer dish, rather than a plate of sides.'),
+    ]
+    article_page('/guides/christmas-dinner-party-at-home-dubai/', 'Christmas at home', 'Christmas Dinner & Party at Home in Dubai: A Guide | Messify',
+                 'Host Christmas dinner or a Christmas party at home in Dubai: which day to celebrate in 2026, a menu everyone can eat, food per guest, timing and catering.',
+                 'Christmas dinner or a party at home in Dubai: how to plan the food', 'Catering guide · Christmas 2026',
+                 'Christmas Day 2026 is Friday 25 December and is not a public holiday in the UAE, so most people celebrate on Christmas Eve, the evening of the 25th or the weekend of 26 and 27 December. Plan one or two roasts, three or four sides, a vegetarian main and a dessert, allow about 175 g of cooked meat or chicken per adult, and book catering early, because Christmas week is one of the busiest of the year.',
+                 sections, faqs, kind='catering', published=DEC_DATE)
+
+def page_guide_office_christmas():
+    sections = '''
+    <h2>Make it a party for the whole team</h2>
+    <p>Teams in the UAE are very international, and not everyone celebrates Christmas. Many companies call it a <b>holiday party</b> or <b>year-end party</b>, keep the decorations festive rather than religious, and serve a halal menu with vegetarian dishes so everyone can eat everything. Alcohol-free parties are common and easy to plan around.</p>
+
+    <h2>Eight office Christmas party ideas</h2>
+    <ol>
+      <li><b>Festive lunch and Secret Santa.</b> A buffet lunch in the office, with gifts opened after the meal. The easiest to organise and everyone is already there.</li>
+      <li><b>Christmas jumper lunch.</b> Ask people to wear something festive, award a prize for the most creative outfit, and serve lunch for the photos.</li>
+      <li><b>Outdoor lunch.</b> December is one of the coolest months of the year, so a terrace, garden or courtyard lunch makes the most of the weather.</li>
+      <li><b>Year-end awards.</b> Light-hearted awards for the year, followed by lunch or an evening buffet. Keep speeches short so food is not left sitting out.</li>
+      <li><b>Family afternoon.</b> Invite partners and children once schools break up in mid-December, with food for children and a proper menu for adults.</li>
+      <li><b>Dessert table competition.</b> Teams bring the desserts, and the company caters the mains so nobody goes home hungry.</li>
+      <li><b>Give-back morning.</b> A volunteering activity in the morning, then a team lunch to finish the day.</li>
+      <li><b>Client appreciation breakfast.</b> Invite key clients for breakfast or a late-morning reception before the holidays.</li>
+    </ol>
+
+    <h2>Secret Santa, simply</h2>
+    <ul>
+      <li>Set a budget, for example AED 50 to 100, and stick to it.</li>
+      <li>Draw names at least two weeks ahead, using a free online name picker so remote staff can join.</li>
+      <li>Open gifts after lunch, not before, so the food is eaten hot.</li>
+    </ul>
+
+    <h2>When to hold it</h2>
+    <p>Christmas Day 2026 is Friday 25 December and is a working day for most companies in the UAE. Office Christmas parties cluster in the weeks of 14 and 21 December, before people leave for the holidays, which makes those dates the busiest of the year for caterers and venues. Pick your date early, check it against your team's leave, and book the caterer as soon as it is set.</p>
+
+    <h2>The menu</h2>
+    <p>A good office Christmas menu mixes something festive with food your team already loves: a roast or Continental main, an Indian or Arabic favourite, a vegetarian main, salads and a festive dessert. For a lunch, allow 45 to 60 minutes. For an evening party that runs past 8 PM, people expect dinner, not just bites.</p>
+
+    <h2>Budget per person</h2>
+    <p>Catering is priced per person. Decide what the budget covers (food, setup, staff and equipment) before you ask for quotes. Delivered ready to serve costs least; a full buffet setup with staff costs most. Our guide to <a href="/guides/catering-cost-dubai/">office and event catering costs</a> explains how to compare quotes.</p>
+
+    <h2>A four-week plan</h2>
+    <table class="facts-table">
+      <tr><th scope="row">4 weeks before</th><td>Fix the date, format and budget per person. Book the caterer and any venue.</td></tr>
+      <tr><th scope="row">3 weeks before</th><td>Send invitations and collect dietary needs with RSVPs. Draw Secret Santa names.</td></tr>
+      <tr><th scope="row">1 week before</th><td>Agree the menu. Book building access, a delivery pass and the service lift.</td></tr>
+      <tr><th scope="row">2–3 days before</th><td>Confirm the final headcount and serving time with the caterer.</td></tr>
+      <tr><th scope="row">On the day</th><td>Meet the delivery, label dishes and keep the programme on time.</td></tr>
+    </table>
+    <p>For the full list, see our <a href="/guides/corporate-event-catering-checklist/">corporate event catering checklist</a>.</p>
+
+    <h2>Book your office Christmas party catering</h2>
+    <p>We cater office Christmas and year-end parties across Dubai and the UAE, with custom 100% halal menus and buffet setups at your office or venue. See <a href="/catering/christmas-year-end-parties/">Christmas catering</a> or send your date, headcount and serving time for a quote.</p>'''
+    faqs = [
+        ('What is a good office Christmas party idea in Dubai?', 'A festive buffet lunch in the office with Secret Santa after the meal is the easiest and most inclusive. If you want more of an occasion, hold an outdoor lunch while the weather is cool, or a year-end awards evening.'),
+        ('When do companies in Dubai hold Christmas parties?', 'Mostly in the weeks of 14 and 21 December, before people travel. Christmas Day is a working day in the UAE, so few parties fall on the 25th itself.'),
+        ('How do we make a Christmas party inclusive?', 'Call it a holiday or year-end party, keep decorations festive rather than religious, serve a halal menu with vegetarian dishes, and plan activities that do not centre on alcohol.'),
+        ('How much should we spend on Secret Santa?', 'Set a fixed budget that everyone can manage, for example AED 50 to 100, and draw names at least two weeks before the party.'),
+        ('When should we book catering for an office Christmas party?', 'Three to four weeks ahead is comfortable. The weeks before Christmas are the busiest of the year, so if your date is closer, enquire now: we need at least one day\'s notice.'),
+    ]
+    article_page('/guides/office-christmas-party-ideas-dubai/', 'Office Christmas party ideas', 'Office Christmas Party Ideas in Dubai (2026) | Messify',
+                 'Office Christmas and holiday party ideas for teams in Dubai and the UAE: eight formats, Secret Santa, an inclusive menu, December timing and a four-week plan.',
+                 'Office Christmas party ideas for teams in Dubai', 'Catering guide · Christmas 2026',
+                 'The easiest office Christmas party in Dubai is a festive buffet lunch in the office in the week of 14 or 21 December, with Secret Santa after the meal. For something bigger, hold an outdoor lunch while the weather is cool or a year-end awards evening. UAE teams are mixed, so many companies call it a holiday or year-end party, keep the menu halal and varied, and book catering as soon as the date is set.',
+                 sections, faqs, kind='catering', published=DEC_DATE)
+
+def page_guide_nye():
+    sections = '''
+    <h2>Dinner, bites or both</h2>
+    <p>The first decision is whether guests are coming for dinner. If people arrive at 8 PM and stay past midnight, they expect a proper meal, and bites alone leave them hungry by 11. Most New Year's Eve parties in Dubai work best with two rounds of food:</p>
+    <ul>
+      <li><b>Dinner, served by 9 or 10 PM:</b> a buffet of roasts or grills, a rice dish, a vegetarian main, salads and breads.</li>
+      <li><b>Around midnight:</b> desserts, sweet bites, fruit and hot drinks for after the fireworks.</li>
+    </ul>
+    <p>A drinks-and-canapés party is lighter, but plan about 10 to 12 bites per guest, more savoury than sweet.</p>
+
+    <h2>A timeline for the night</h2>
+    <table class="facts-table">
+      <tr><th scope="row">Early afternoon</th><td>Catering arrives, especially near Downtown, Business Bay, the Marina or Palm Jumeirah.</td></tr>
+      <tr><th scope="row">8 PM</th><td>Guests arrive. Canapés and drinks.</td></tr>
+      <tr><th scope="row">9 to 10 PM</th><td>Dinner buffet.</td></tr>
+      <tr><th scope="row">11:30 PM</th><td>Clear the table and move outside or to a screen for the fireworks.</td></tr>
+      <tr><th scope="row">Midnight</th><td>Fireworks, then desserts, sweet bites and hot drinks.</td></tr>
+    </table>
+
+    <h2>Road closures and delivery</h2>
+    <p>On New Year's Eve, roads around Burj Khalifa and Downtown Dubai, and around other fireworks spots such as the Marina, JBR, Palm Jumeirah and Global Village, usually close from the afternoon, and Metro stations get busy. Check the RTA and Dubai Police announcements for this year's closures, then:</p>
+    <ul>
+      <li>Arrange for catering to arrive early in the afternoon, before closures start.</li>
+      <li>Give your caterer the exact building, the loading bay or parking, and a phone number for the person receiving the food.</li>
+      <li>Choose dishes that hold well, and have a way to keep them warm or chilled until you serve.</li>
+    </ul>
+
+    <h2>How much food</h2>
+    <table class="facts-table">
+      <tr><th scope="row">Main dishes (meat or chicken)</th><td>About 175 g per adult</td></tr>
+      <tr><th scope="row">Rice or potatoes</th><td>About 150 g per adult</td></tr>
+      <tr><th scope="row">Vegetable dishes and salad</th><td>About 100 g per adult, plus a salad</td></tr>
+      <tr><th scope="row">Canapés with dinner</th><td>4 to 6 pieces per guest before the meal</td></tr>
+      <tr><th scope="row">Canapés only</th><td>10 to 12 pieces per guest</td></tr>
+      <tr><th scope="row">Midnight sweets</th><td>2 to 3 sweet bites per guest, plus fruit</td></tr>
+    </table>
+    <p>Our <a href="/guides/how-much-food-per-person-catering/">food per person calculator</a> works it out for your headcount.</p>
+
+    <h2>Keep it safe</h2>
+    <p>New Year's Eve parties run long, which is when food sits out too long. Keep hot dishes in chafing dishes or a warm oven, keep cold dishes in the fridge until they go out, and put out food in batches rather than all at once. Anything left out for more than two hours should go.</p>
+
+    <h2>Outdoors on a terrace or rooftop</h2>
+    <p>Late December nights in Dubai are cool and comfortable, so terraces, gardens and rooftops are popular. Plan a table out of the wind, power nearby if food needs keeping warm, and food guests can eat standing up while they watch the fireworks.</p>
+
+    <h2>New Year's Day brunch</h2>
+    <p>1 January is a public holiday in the UAE, and in 2027 it falls on a Friday, giving a long weekend. A late brunch at home is an easy way to host the next day: breakfast favourites, a couple of hot dishes, fruit, juices and coffee.</p>
+
+    <h2>Book New Year's Eve catering</h2>
+    <p>We cater New Year's Eve parties, villa and rooftop gatherings across Dubai and the UAE, with canapés, party food and full buffets, custom 100% halal menus. See <a href="/catering/new-years-eve/">New Year's Eve catering</a> and send your area, headcount and timings early: 31 December is one of the most booked nights of the year.</p>'''
+    faqs = [
+        ("What food should I serve at a New Year's Eve party?", 'A proper dinner by 9 or 10 PM, such as roasts or grills, a rice dish, a vegetarian main and salads, then desserts, sweet bites and hot drinks after the midnight fireworks.'),
+        ("How many canapés per person for a New Year's Eve party?", 'About 10 to 12 pieces per guest if you are only serving canapés, or 4 to 6 before a dinner.'),
+        ("Will roads be closed in Dubai on New Year's Eve?", 'Roads around Downtown Dubai and other fireworks spots usually close from the afternoon. Check the RTA and Dubai Police announcements, and arrange catering to arrive early.'),
+        ("Is 1 January a holiday in the UAE?", "Yes. New Year's Day is a public holiday in the UAE. In 2027 it falls on a Friday."),
+        ("When should I book New Year's Eve catering in Dubai?", "As soon as your plans are set. 31 December is one of the busiest nights of the year for caterers, so slots fill well before the day."),
+    ]
+    article_page('/guides/new-years-eve-party-food-dubai/', "New Year's Eve party food", "New Year's Eve Party Food in Dubai: Planning Guide | Messify",
+                 "Plan New Year's Eve party food in Dubai: what to serve and when, how much per guest, road closures around the fireworks, food safety and New Year's Day brunch.",
+                 "New Year's Eve party food in Dubai: what to serve and when", 'Catering guide · New Year 2027',
+                 "For a New Year's Eve party at home in Dubai, serve a proper dinner by 9 or 10 PM, then desserts, sweet bites and hot drinks after the midnight fireworks. For canapés only, plan about 10 to 12 bites per guest. Roads around Downtown and other fireworks spots usually close from the afternoon, so arrange catering to arrive early, and book well ahead: 31 December is one of the busiest nights of the year.",
+                 sections, faqs, kind='catering', published=DEC_DATE)
+
+def page_guide_thanksgiving():
+    sections = '''
+    <h2>Thanksgiving dates</h2>
+    <table class="facts-table">
+      <tr><th scope="row">US Thanksgiving 2026</th><td>Thursday 26 November 2026</td></tr>
+      <tr><th scope="row">US Thanksgiving 2027</th><td>Thursday 25 November 2027</td></tr>
+      <tr><th scope="row">US Thanksgiving 2028</th><td>Thursday 23 November 2028</td></tr>
+      <tr><th scope="row">Canadian Thanksgiving</th><td>Monday 12 October 2026, Monday 11 October 2027</td></tr>
+    </table>
+    <p>US Thanksgiving is always the fourth Thursday of November. Canadian Thanksgiving is the second Monday of October.</p>
+
+    <h2>Is Thanksgiving a holiday in the UAE?</h2>
+    <p>No. Thanksgiving is a working day in the UAE, and the weekend here is Saturday and Sunday. Most American and Canadian expats celebrate with a dinner on the Thursday evening or, more often, with a long lunch on the Saturday after. Friendsgiving, a Thanksgiving-style meal with friends rather than family, is popular in Dubai because many expats are far from home.</p>
+
+    <h2>A Thanksgiving menu in Dubai</h2>
+    <ul>
+      <li><b>The centrepiece:</b> a roast turkey if you can source one, or roast chickens, which cook faster and suit smaller groups.</li>
+      <li><b>Sides:</b> mashed potatoes and gravy, stuffing, green beans, sweet potatoes, corn and a cranberry-style sauce.</li>
+      <li><b>Bread:</b> dinner rolls or cornbread.</li>
+      <li><b>Dessert:</b> pumpkin or pecan-style pies, or a spiced cake.</li>
+      <li><b>For mixed tables:</b> add a vegetarian main and one familiar dish, such as a pasta bake or biryani, for guests who are new to Thanksgiving food.</li>
+    </ul>
+
+    <h2>How much food per guest</h2>
+    <p>Plan about 175 g of cooked turkey or chicken per adult (roughly 450 g of whole turkey on the bone per adult), 150 g of potatoes, 100 g each of two or three vegetable sides, and a slice of pie. Count children under 10 as half. Our <a href="/guides/how-much-food-per-person-catering/">food per person calculator</a> does the maths.</p>
+
+    <h2>Potluck or catering</h2>
+    <p>Friendsgiving is often a potluck, which works if someone coordinates the dishes so you don't end up with five desserts and no mains. A practical middle ground: have the turkey or chicken, potatoes and gravy catered, and ask friends to bring the sides and desserts.</p>
+
+    <h2>Book ahead</h2>
+    <p>Thanksgiving falls at the start of the busiest season for events in the UAE, just before National Day on 2 December and the December party weeks. Book catering at least two weeks ahead. Our <a href="/guides/uae-event-catering-calendar/">UAE event catering calendar</a> lists the dates for the whole season.</p>
+
+    <h2>Thanksgiving and festive catering</h2>
+    <p>We cater Thanksgiving-style dinners, Friendsgivings, Christmas dinners and year-end parties across Dubai and the UAE, with custom 100% halal menus delivered ready to serve or as a buffet. If you want a whole roast turkey, ask in your enquiry and we will confirm. See <a href="/catering/christmas-year-end-parties/">Christmas and festive catering</a>.</p>'''
+    faqs = [
+        ('When is Thanksgiving in the UAE?', 'US Thanksgiving is the fourth Thursday of November: 26 November in 2026 and 25 November in 2027. It is not a public holiday in the UAE, so most expats celebrate that evening or on the Saturday after.'),
+        ('Is Thanksgiving a public holiday in Dubai?', 'No. It is a normal working day in the UAE.'),
+        ('Where can I get a Thanksgiving dinner catered in Dubai?', 'Messify caters Thanksgiving-style dinners with roasts, sides and desserts, delivered ready to serve. Ask in your enquiry if you want a whole roast turkey.'),
+        ('How much turkey do I need per person?', 'About 450 g of whole turkey on the bone per adult, which gives around 175 g of cooked meat, with some left over.'),
+        ('What is Friendsgiving?', 'A Thanksgiving-style meal shared with friends rather than family, often as a potluck. It is popular with expats in the UAE.'),
+    ]
+    article_page('/guides/thanksgiving-uae/', 'Thanksgiving in the UAE', 'When Is Thanksgiving in the UAE? Dates & Dinner | Messify',
+                 'Thanksgiving in the UAE: dates for 2026, 2027 and 2028, whether it is a holiday, how expats celebrate, a Thanksgiving menu in Dubai and how much to order.',
+                 'Thanksgiving in the UAE: dates, Friendsgiving and dinner', 'Catering guide · Thanksgiving',
+                 'US Thanksgiving is the fourth Thursday of November: Thursday 26 November in 2026 and Thursday 25 November in 2027. It is not a public holiday in the UAE, so most expats celebrate with a dinner that evening or a Friendsgiving lunch on the Saturday after. Plan a roast turkey or chickens, three or four sides and a pie-style dessert, and book catering at least two weeks ahead.',
+                 sections, faqs, kind='catering', published=DEC_DATE)
+
 
 def page_lastmods(paths):
     """Sitemap dates that change only when a page's content changes (tracked in lastmod.json), so Google keeps trusting them."""
@@ -4271,6 +4552,6 @@ if __name__ == '__main__':
     page_guide_jafza(); page_guide_staff_meals(); page_guide_healthy(); page_guide_professionals(); page_guide_vegetarian()
     page_guide_food_per_person(); page_guide_catering_cost(); page_guide_corporate_checklist(); page_guide_home_party(); page_guide_styles(); page_guide_wedding()
     for s in CATER_AREAS: page_cater_area(s)
-    page_guide_calendar(); page_guide_corporate_iftar(); page_guide_diwali(); page_guide_year_end(); page_guide_national_day()
+    page_guide_calendar(); page_guide_corporate_iftar(); page_guide_diwali(); page_guide_year_end(); page_guide_national_day(); page_guide_christmas_home(); page_guide_office_christmas(); page_guide_nye(); page_guide_thanksgiving()
     for s in CATER_TYPES: page_cater_type(s)
     page_start(); page_catering(); page_about(); page_terms(); page_privacy(); page_404(); tech_files()
