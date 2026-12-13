@@ -282,6 +282,11 @@ PROMOS = [
      'long': 'Book your year-end, Christmas or New Year party catering now.', 'short': 'Book year-end party catering.',
      'guide': 'December is office party season: see year-end party catering', 'office': 'Planning the team year-end party?',
      'skip': '/guides/office-year-end-party-catering/'},
+    {'id': 'ramadan', 'from': '2026-12-30', 'until': '2027-02-08', 'event': '',
+     'href': '/catering/iftar/', 'lead': 'Ramadan is expected from about 8 February.',
+     'long': 'Book your corporate or family iftar catering early.', 'short': 'Book iftar catering early.',
+     'guide': 'Ramadan is expected from about 8 February: see iftar catering', 'office': 'Planning a team iftar this Ramadan?',
+     'skip': '/guides/corporate-iftar-planning/'},
 ]
 BUILD_DAY = date.today().isoformat()
 
@@ -717,6 +722,7 @@ def page_meal_plans():
         <div class="tcard"><img src="/assets/img/coin.webp" alt="" width="52" height="48" loading="lazy"><div><h3>Skip a day, eat it later</h3><p>Travelling or eating out? Skip in the app and use that token on another day of your plan.</p></div></div>
         <div class="tcard"><img src="/assets/img/coin.webp" alt="" width="52" height="48" loading="lazy"><div><h3>Double up when you need to</h3><p>Two lunches today, or a friend coming over? Spend an extra token.</p></div></div>
       </div>
+      <p class="fine">See <a href="/guides/how-meal-plan-tokens-work/">how meal plan tokens work</a>, step by step.</p>
     </div>
     <div class="ledger" role="group" aria-label="Example token wallet">
       <div class="ledger__head"><b>Example wallet</b><span>2 meals a day · monthly</span></div>
@@ -1262,7 +1268,7 @@ def page_catering():
                    ('Corporate and office catering', 'Business meeting and office lunch catering', 'Party and home event catering', 'Birthday party catering', 'Family gathering catering', 'University event catering', 'Wedding catering', 'Buffet catering', 'Iftar catering', 'Eid catering', 'Bulk and staff catering',
                     'Indian catering', 'Arabic catering', 'Continental catering', 'Italian catering', 'Chinese catering')]}}
     page = {'path': '/catering/', 'mode': 'catering', 'nav': 'catering', 'exact': True,
-            'title': 'Catering Services in Dubai: Buffet & Event Catering | Messify',
+            'title': 'Catering Services Dubai: Buffet & Event Catering | Messify',
             'desc': 'Event and buffet catering in Dubai and all 7 emirates: corporate events, office lunches, parties and weddings. Custom catering packages, priced per person.',
             'cta': ('#quote', 'Get a quote', 'Quote'),
             'preload': '<link rel="preload" as="image" href="/assets/img/cat-serving-640.webp" imagesrcset="/assets/img/cat-serving-640.webp 640w, /assets/img/cat-serving.webp 1100w" imagesizes="(min-width: 900px) 45vw, 100vw">\n',
@@ -1680,8 +1686,10 @@ GUIDES = [
      'How teams in JAFZA and the Jebel Ali industrial areas sort lunch: options, prices and team plans.'),
     ('/guides/vegetarian-meal-plans-dubai/', 'Vegetarian meal plans in Dubai',
      'A vegetarian option at every meal: what to check, the shared kitchen, allergens, prices and delivery areas.'),
+    ('/guides/how-meal-plan-tokens-work/', 'How Messify meal plan tokens work',
+     '1 meal = 1 token: skip a day and use it later, double up when you need to, and how many tokens each plan gives.'),
 ]
-NEW_GUIDE_PATHS = ['/guides/healthy-meal-plans-dubai/', '/guides/meal-plans-working-professionals-dubai/', '/guides/staff-meal-plans-companies-dubai/', '/guides/office-lunch-delivery-jebel-ali-jafza/', '/guides/vegetarian-meal-plans-dubai/']
+NEW_GUIDE_PATHS = ['/guides/healthy-meal-plans-dubai/', '/guides/meal-plans-working-professionals-dubai/', '/guides/staff-meal-plans-companies-dubai/', '/guides/office-lunch-delivery-jebel-ali-jafza/', '/guides/vegetarian-meal-plans-dubai/', '/guides/how-meal-plan-tokens-work/']
 
 def article_schema(path, headline, desc, published='2026-10-13', modified=None):
     return {'@type': 'Article', '@id': BASE + path + '#article', 'headline': headline, 'description': desc,
@@ -2490,6 +2498,73 @@ def page_guide_vegetarian():
                  'Vegetarian meal plans in Dubai', 'Vegetarian food · 2026',
                  'Messify has a vegetarian option every day, for every meal, so you can eat vegetarian for your whole plan or only when you want to. Every meal is 100% halal, allergens are listed on each one, and the vegetarian option costs the same as any other meal: from AED 25 a meal. Our partner kitchen cooks both vegetarian and non-vegetarian food, so it is not a pure-vegetarian kitchen.',
                  sections, faqs, published='2026-11-27')
+
+def page_guide_tokens():
+    sections = '''
+    <h2>What a token is</h2>
+    <p>On a Messify plan, every meal is a token. When you buy a plan, its tokens land in your wallet in the Messify app, and each meal you choose uses one. That's the whole idea: you buy a number of meals, not a fixed timetable, and you decide which days and which meals to spend them on.</p>
+    <p>A token isn't tied to a particular meal. You can use it for breakfast, lunch or dinner, and a vegetarian meal uses one token, the same as any other dish.</p>
+
+    <h2>How many tokens each plan gives you</h2>
+    <p>The number of tokens depends on how many meals a day you choose and how long the plan is:</p>
+    <div class="table-wrap"><table class="ptable ptable--wrap">
+      <caption>Tokens and price per meal on each Messify plan</caption>
+      <thead><tr><th scope="col">Plan</th><th scope="col">Tokens</th><th scope="col">Price</th><th scope="col">Per meal</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Weekly, 1 meal a day</th><td data-label="Tokens">7</td><td data-label="Price">AED 215</td><td data-label="Per meal">AED 30.71</td></tr>
+        <tr><th scope="row">Weekly, 2 meals a day</th><td data-label="Tokens">14</td><td data-label="Price">AED 415</td><td data-label="Per meal">AED 29.64</td></tr>
+        <tr><th scope="row">Weekly, 3 meals a day</th><td data-label="Tokens">21</td><td data-label="Price">AED 610</td><td data-label="Per meal">AED 29.05</td></tr>
+        <tr><th scope="row">Monthly, 1 meal a day</th><td data-label="Tokens">26</td><td data-label="Price">AED 715</td><td data-label="Per meal">AED 27.50</td></tr>
+        <tr><th scope="row">Monthly, 2 meals a day</th><td data-label="Tokens">52</td><td data-label="Price">AED 1,400</td><td data-label="Per meal">AED 26.92</td></tr>
+        <tr><th scope="row">Monthly, 3 meals a day</th><td data-label="Tokens">78</td><td data-label="Price">AED 1,999</td><td data-label="Per meal">AED 25.63</td></tr>
+      </tbody></table></div>
+    <p>A weekly plan is 7 days of meals to use within 9 days. A monthly plan is 26 days of meals to use within 30 days. The extra days give you room to skip a day without losing a meal.</p>
+
+    <h2>A day on a token plan</h2>
+    <ol>
+      <li><b>Look at tomorrow's menu.</b> The menu changes every day, and you see the next day's dishes in the app, with allergens listed on each meal.</li>
+      <li><b>Pick your meals by 6 PM.</b> Choose the meals you want for tomorrow; each one uses a token. Orders are always placed at least a day ahead, so there are no same-day orders.</li>
+      <li><b>Get your meals.</b> They are cooked fresh in our partner kitchen in International City and arrive chilled, ready to keep in the fridge and reheat when you want to eat.</li>
+    </ol>
+
+    <h2>Skip a day, use it later</h2>
+    <p>Travelling, eating with family or out for dinner? Skip that day in the app and the tokens stay in your wallet, so you can use them on another day of your plan. You don't pay for meals you won't eat, and you don't have to pause or cancel anything.</p>
+    <p>This is the main difference from a fixed meal subscription, where a set meal turns up every day whether you're home or not.</p>
+
+    <h2>Double up when you need to</h2>
+    <p>Tokens work the other way too. Want two lunches tomorrow, or have a friend coming over? Spend an extra token on the same day. A 2-meals-a-day plan doesn't stop you having three meals on a busy day; it just uses three tokens.</p>
+
+    <h2>An example month</h2>
+    <p>Say you take the monthly plan with 2 meals a day: 52 tokens for AED 1,400. On Monday you have lunch and dinner (2 tokens, 50 left). On Tuesday you're out of town, so you skip (still 50). On Wednesday you order lunch, dinner and an extra meal for a friend (3 tokens, 47 left). Through the month you keep spending tokens on the days that suit you, within the plan's 30 days.</p>
+
+    <h2>Which plan to pick</h2>
+    <ul>
+      <li><b>New to Messify?</b> Start with a weekly plan to try the food and the routine.</li>
+      <li><b>Eat with us most days?</b> A monthly plan gives the lowest price per meal: from AED 25.63 on 3 meals a day.</li>
+      <li><b>Only want lunch sorted?</b> 1 meal a day covers your working or study day.</li>
+    </ul>
+    <p>Our <a href="/guides/weekly-vs-monthly-meal-plan/">weekly vs monthly guide</a> goes into the choice in more detail, and the <a href="/guides/meal-plan-cost-dubai/">meal plan cost guide</a> compares a plan with ordering in.</p>
+
+    <h2>Where you can use a plan</h2>
+    <p>In <a href="/meal-plans/academic-city/">Dubai Academic City</a>, <a href="/meal-plans/silicon-oasis/">Dubai Silicon Oasis</a>, <a href="/meal-plans/international-city/">International City</a> and <a href="/meal-plans/festival-city/">Dubai Festival City</a> (including Al Badia), all of the day's meals arrive together every morning in one chilled bag.</p>
+    <p>We also deliver to <a href="/meal-plans/al-aweer/">Al Aweer</a>, <a href="/meal-plans/dubai-investments-park/">Dubai Investments Park (DIP)</a>, <a href="/meal-plans/jebel-ali/">Jebel Ali (including JAFZA)</a>, <a href="/meal-plans/al-furjan/">Al Furjan</a> and <a href="/meal-plans/dubai-south/">Dubai South</a>. Meals arrive chilled with ice packs, ready to keep in the fridge and reheat, and our team confirms the delivery details with you on WhatsApp.</p>
+
+    <h2>How to start</h2>
+    <p>Orders aren't taken on this website. Download the Messify app, choose your plan and your tokens appear in your wallet, ready for tomorrow's menu. Questions first? Message us on WhatsApp. See every plan and price on our <a href="/meal-plans/">meal plans in Dubai</a> page, or <a href="/start/">start your plan</a>.</p>'''
+    faqs = [
+        ('What is a token on a Messify meal plan?', 'Each meal on your plan is one token. Your plan\'s tokens sit in your wallet in the Messify app, and each meal you choose uses one.'),
+        ('How many tokens do I get?', 'Weekly plans give 7, 14 or 21 tokens (1, 2 or 3 meals a day). Monthly plans give 26, 52 or 78 tokens.'),
+        ('Can I skip a day?', 'Yes. Skip a day in the app and use those tokens on another day of your plan.'),
+        ('Can I have two lunches in one day?', 'Yes. Two lunches, or a meal for a friend? Spend an extra token.'),
+        ('How long do I have to use my tokens?', 'A weekly plan is 7 days of meals to use within 9 days. A monthly plan is 26 days of meals to use within 30 days.'),
+        ('Can I order for the same day?', 'No. Choose your meals in the app by 6 PM the day before. Orders are always placed at least a day ahead.'),
+    ]
+    article_page('/guides/how-meal-plan-tokens-work/', 'How tokens work',
+                 'How Meal Plan Tokens Work: Skip or Double Up | Messify',
+                 'How Messify meal plan tokens work: 1 meal = 1 token, skip a day and use it later, double up when you need to. Tokens per plan and prices.',
+                 'How Messify meal plan tokens work', 'Meal plan guide · 2026',
+                 'On a Messify plan, every meal is a token. Weekly plans give 7, 14 or 21 tokens and monthly plans 26, 52 or 78. Pick tomorrow\'s meals in the app by 6 PM and each meal uses one token. Skip a day and use those tokens on another day of your plan, or spend an extra token when you want two lunches. Plans start from AED 25.63 a meal.',
+                 sections, faqs, published='2026-12-13')
 
 def page_guide_professionals():
     sections = '''
@@ -3365,10 +3440,8 @@ OG_DATE = '2026-10-23'
 
 def page_guide_calendar():
     rows = [
-        ('26 November 2026', 'Thanksgiving (US)', 'Expat dinners and Friendsgivings, usually on the nearest weekend.', '2 weeks', '/catering/christmas-year-end-parties/'),
-        ('2–3 December 2026', 'UAE National Day (Eid Al Etihad)', 'Office celebrations in the days before the holiday, community and family events.', '3–4 weeks', '/catering/national-day/'),
         ('December 2026', 'Year-end and Christmas parties', 'The busiest weeks of the year for office parties. Christmas is 25 December.', '4–6 weeks', '/catering/christmas-year-end-parties/'),
-        ('31 December 2026', 'New Year\'s Eve', 'House parties and gatherings; a night in very high demand.', '3–4 weeks', '/catering/christmas-year-end-parties/'),
+        ('31 December 2026', 'New Year\'s Eve', 'House parties and gatherings; a night in very high demand.', '3–4 weeks', '/catering/new-years-eve/'),
         ('6 February 2027', 'Chinese New Year', 'Office and community celebrations.', '2 weeks', '/catering/corporate-events/'),
         ('About 8 February to 9 March 2027', 'Ramadan', 'Corporate iftars, family iftars, majlis gatherings, ghabga nights and staff iftars. Expected dates, subject to the moon sighting.', '4–6 weeks', '/catering/iftar/'),
         ('About 9 or 10 March 2027', 'Eid al-Fitr', 'Family lunches, open houses and office Eid celebrations. Expected, subject to the moon sighting.', '3–4 weeks', '/catering/eid/'),
@@ -3377,10 +3450,12 @@ def page_guide_calendar():
         ('Late August to September 2027', 'New academic year', 'Orientation days, welcome events and society fairs on campus.', '3–4 weeks', '/catering/university-events/'),
         ('Late October or early November 2027', 'Diwali', 'Parties at home, office celebrations, community events. The exact 2027 date will be added here once confirmed.', '2–3 weeks', '/catering/diwali/'),
         ('31 October 2027', 'Halloween', 'Kids\' and themed parties at home, school and community events.', '1–2 weeks', '/catering/birthday-parties/'),
+        ('25 November 2027', 'Thanksgiving (US)', 'Expat dinners and Friendsgivings, usually on the nearest weekend.', '2 weeks', '/catering/family-gatherings/'),
+        ('2–3 December 2027 (expected)', 'UAE National Day (Eid Al Etihad)', 'Office celebrations in the days before the holiday, community and family events.', '3–4 weeks', '/catering/national-day/'),
     ]
     trs = ''.join(f'<tr><th scope="row">{o}</th><td data-label="Date">{d}</td><td data-label="What people cater">{w}</td><td data-label="Book ahead">{b}</td></tr>' for d, o, w, b, _ in rows)
     table = f'''<div class="table-wrap"><table class="ptable ptable--wrap">
-  <caption>UAE catering calendar, November 2026 to October 2027</caption>
+  <caption>UAE catering calendar, December 2026 to December 2027</caption>
   <thead><tr><th scope="col">Occasion</th><th scope="col">Date</th><th scope="col">What people cater</th><th scope="col">Book ahead</th></tr></thead>
   <tbody>{trs}</tbody></table></div>'''
     sections = f'''
@@ -3391,11 +3466,8 @@ def page_guide_calendar():
     {table}
     <p class="disclaim">Islamic dates depend on the moon sighting and are confirmed close to the day. Book for the expected date and confirm your final numbers once it is announced.</p>
 
-    <h2>November: Thanksgiving</h2>
-    <p><b>Thanksgiving</b> is Thursday 26 November 2026. In the UAE it is usually celebrated by American and other expat families and friends on the nearest weekend, as a roast-style dinner.</p>
-
-    <h2>December: National Day, year-end parties, Christmas and New Year</h2>
-    <p>December is the most crowded month. <b>UAE National Day</b> (Eid Al Etihad) is a public holiday on 2 and 3 December 2026, and offices celebrate in the days before it. <b>Year-end office parties</b> cluster in the first three weeks of December, then come <b>Christmas</b> and <b>New Year's Eve</b>. If your company holds a December party, fix the date and book in October or early November; if that has passed, book as soon as your date is set. See <a href="/catering/national-day/">National Day catering</a> and <a href="/catering/christmas-year-end-parties/">year-end party catering</a>.</p>
+    <h2>December 2026: year-end parties, Christmas and New Year</h2>
+    <p>December is the most crowded month. <b>Year-end office parties</b> cluster in the first three weeks, then come <b>Christmas</b> (Friday 25 December 2026) and <b>New Year's Eve</b> (Thursday 31 December 2026). If your date is still open, book as soon as it is set: the remaining December slots go quickly. See <a href="/catering/christmas-year-end-parties/">year-end and Christmas party catering</a> and <a href="/catering/new-years-eve/">New Year's Eve catering</a>.</p>
 
     <h2>February and March: Ramadan and Eid al-Fitr</h2>
     <p><b>Ramadan 2027</b> is expected to begin around 8 February 2027, subject to the moon sighting. Iftar catering is in demand every evening of the month, especially at weekends and in the last ten days. Corporate iftars need booking four to six weeks ahead. <b>Eid al-Fitr</b> is expected around 9 or 10 March 2027 (subject to the moon sighting), when families host lunches and open houses. See <a href="/catering/iftar/">iftar catering</a>, our <a href="/guides/corporate-iftar-planning/">corporate iftar guide</a> and <a href="/catering/eid/">Eid catering</a>.</p>
@@ -3406,6 +3478,9 @@ def page_guide_calendar():
     <h2>October 2027: Diwali and Halloween</h2>
     <p><b>Diwali 2027</b> falls in late October or early November 2027; we will add the exact date here once it is confirmed. Menus are mostly vegetarian, with snacks and sweets to share, and many families host on the weekend around it. See <a href="/catering/diwali/">Diwali catering</a> and our <a href="/guides/diwali-party-food-planning/">Diwali food guide</a>.</p>
     <p><b>Halloween</b> (Sunday 31 October 2027) is mostly children's parties and themed house parties: finger food, mild dishes for children and something proper for the adults. See <a href="/catering/birthday-parties/">party catering</a>.</p>
+
+    <h2>November and December 2027: Thanksgiving and National Day</h2>
+    <p><b>Thanksgiving</b> is Thursday 25 November 2027. In the UAE it is usually celebrated by American and other expat families and friends on the nearest weekend, as a roast-style dinner. <b>UAE National Day</b> (Eid Al Etihad) is expected to be a public holiday on Thursday 2 and Friday 3 December 2027, and offices celebrate in the last working days before it, which is also the start of year-end party season. See <a href="/catering/national-day/">National Day catering</a>.</p>
 
     <h2>Events that happen all year</h2>
     <p>Weddings, birthdays, family gatherings, business meetings and corporate events happen in every month, though weddings and outdoor events are concentrated in the cooler months. See <a href="/catering/weddings/">wedding catering</a>, <a href="/catering/family-gatherings/">family gatherings</a>, <a href="/catering/business-meetings/">business meetings</a> and <a href="/catering/corporate-events/">corporate events</a>.</p>
@@ -3421,14 +3496,14 @@ def page_guide_calendar():
         ('When is the busiest time for catering in the UAE?', 'The cooler months from October to April, and especially December (National Day, year-end parties, Christmas and New Year) and Ramadan.'),
         ('When is Ramadan 2027?', 'Ramadan 2027 is expected to begin around 8 February 2027 and end around 9 March 2027, subject to the moon sighting.'),
         ('When is Diwali 2027 in the UAE?', 'Diwali 2026 was on 8 November. Diwali 2027 falls in late October or early November 2027; the exact date will be added once confirmed.'),
-        ('When is UAE National Day 2026?', 'The Eid Al Etihad public holiday in 2026 is on 2 and 3 December.'),
+        ('When is UAE National Day 2027?', 'The Eid Al Etihad public holiday is expected on Thursday 2 and Friday 3 December 2027. National Day 2026 was on 2 December.'),
         ('How far in advance should I book catering for the festive season?', 'Four to six weeks for December parties, iftars, Eid and New Year\'s Eve; two to four weeks for other busy-season weekends.'),
     ]
     article_page('/guides/uae-event-catering-calendar/', 'Catering calendar', 'UAE Event Catering Calendar 2026–27: Dates | Messify',
-                 'Key UAE catering dates for 2026–27: Thanksgiving, National Day, Christmas, New Year, Ramadan, Eid, graduations and Diwali, and when to book.',
+                 'Key UAE catering dates for 2026–27: Christmas, New Year, Ramadan, Eid, graduations, Diwali, Thanksgiving and National Day, and when to book.',
                  'UAE event catering calendar 2026–27', 'Catering guide · 2026–27',
-                 'The busiest catering dates in the UAE for 2026–27 are UAE National Day (2–3 December 2026), December year-end parties, Christmas and New Year, then Ramadan (expected from about 8 February 2027, subject to the moon sighting) and Eid al-Fitr (expected about 9–10 March 2027). Book four to six weeks ahead for peak dates.',
-                 sections, faqs, kind='catering', published=OG_DATE, updated='2026-11-13')
+                 'The next busy catering dates in the UAE are December year-end parties, Christmas (25 December) and New Year\'s Eve (31 December 2026), then Ramadan (expected from about 8 February 2027, subject to the moon sighting) and Eid al-Fitr (expected about 9–10 March 2027, subject to the moon sighting). Later come Eid al-Adha, graduations, Diwali and UAE National Day (expected 2–3 December 2027). Book four to six weeks ahead for peak dates.',
+                 sections, faqs, kind='catering', published=OG_DATE, updated='2026-12-13')
 
 def page_guide_corporate_iftar():
     sections = '''
@@ -3542,7 +3617,7 @@ def page_guide_diwali():
 def page_guide_year_end():
     sections = '''
     <h2>Fix the date first</h2>
-    <p>December is the busiest month for events in the UAE. UAE National Day is on 2 and 3 December 2026, and most companies hold their year-end party in the first three weeks of December, before people travel. Popular dates go first, so set your date and book the caterer straight away. Four to six weeks ahead is ideal; if your date is closer than that, send your enquiry now rather than waiting. If you're also marking National Day, see our guide to a <a href="/guides/uae-national-day-office-celebration/">National Day office celebration</a>.</p>
+    <p>December is the busiest month for events in the UAE. Most companies hold their year-end party in the first three weeks of December, before people travel, with Christmas on Friday 25 December and New Year's Eve on Thursday 31 December 2026. Popular dates go first, so set your date and book the caterer straight away. Four to six weeks ahead is ideal; if your date is closer than that, send your enquiry now rather than waiting. If you're also marking National Day, see our guide to a <a href="/guides/uae-national-day-office-celebration/">National Day office celebration</a>.</p>
 
     <h2>Choose the format</h2>
     <ul>
@@ -3588,7 +3663,7 @@ def page_guide_year_end():
 def page_guide_national_day():
     sections = '''
     <h2>When to hold it</h2>
-    <p>Eid Al Etihad, UAE National Day, is a public holiday on Wednesday 2 and Thursday 3 December 2026. Most offices celebrate on one of the last working days before it, between late November and 1 December. Pick the day early: those dates are also the start of year-end party season, so caterers and venues fill up. If you're celebrating with family or the community, lunches and dinners on 2 and 3 December are the most popular.</p>
+    <p>Eid Al Etihad, UAE National Day, is expected to be a public holiday on Thursday 2 and Friday 3 December 2027. Most offices celebrate on one of the last working days before it, between late November and 1 December. Pick the day early: those dates are also the start of year-end party season, so caterers and venues fill up. If you're celebrating with family or the community, lunches and dinners on 2 and 3 December are the most popular.</p>
 
     <h2>Pick a format</h2>
     <ul>
@@ -3628,16 +3703,16 @@ def page_guide_national_day():
     <p>We cater National Day office lunches, majlis hospitality and family gatherings across the UAE, with Arabic and Emirati-inspired menus that are 100% halal and quoted by headcount. See <a href="/catering/national-day/">National Day catering</a>, or send your date, venue and headcount with the form below.</p>'''
     faqs = [
         ('What food is served on UAE National Day?', 'Emirati dishes such as machboos, harees, luqaimat and balaleet, with Arabic coffee and dates. Offices with international teams often mix in dishes from other cuisines.'),
-        ('When should an office celebrate National Day?', 'On one of the last working days before Eid Al Etihad. In 2026 the holiday is on 2 and 3 December, so most offices celebrate between late November and 1 December.'),
+        ('When should an office celebrate National Day?', 'On one of the last working days before Eid Al Etihad. In 2027 the holiday is expected on 2 and 3 December, so most offices will celebrate between late November and 1 December.'),
         ('How much food do we need for a National Day lunch?', 'Per guest, about 150 g of rice, 175 g of meat or chicken, 100 g of vegetable dishes, a salad, bread and a dessert.'),
         ('What are easy National Day ideas for the office?', 'A traditional dress day, decor in the flag colours, an Arabic coffee corner, a photo wall and a shared lunch.'),
         ('How late can we book National Day catering with Messify?', 'We need at least one day\'s notice and do not take same-day orders. The days just before the holiday fill first, so enquire as early as you can.'),
     ]
     article_page('/guides/uae-national-day-office-celebration/', 'National Day office celebration', 'National Day Office Celebration: Food Ideas | Messify',
                  'Plan a UAE National Day (Eid Al Etihad) office celebration: when to hold it, formats, an Emirati-inspired menu, how much food per person and a booking timeline.',
-                 'How to plan a National Day office celebration', 'Eid Al Etihad guide · 2026',
-                 'Hold your office National Day celebration on one of the last working days before Eid Al Etihad (2 and 3 December 2026). The simplest formats are a lunch buffet or a majlis-style coffee morning: Arabic coffee and dates on arrival, an Emirati-inspired rice dish such as machboos at the centre, grills, salads and a vegetarian main, and luqaimat to finish. Fix the headcount early and book catering at least a day ahead.',
-                 sections, faqs, kind='catering', published='2026-11-22', updated='2026-11-22')
+                 'How to plan a National Day office celebration', 'Eid Al Etihad guide · 2027',
+                 'Hold your office National Day celebration on one of the last working days before Eid Al Etihad (expected 2 and 3 December 2027). The simplest formats are a lunch buffet or a majlis-style coffee morning: Arabic coffee and dates on arrival, an Emirati-inspired rice dish such as machboos at the centre, grills, salads and a vegetarian main, and luqaimat to finish. Fix the headcount early and book catering at least a day ahead.',
+                 sections, faqs, kind='catering', published='2026-11-22', updated='2026-12-13')
 
 # ---------------------------------------------------------------- catering by event type and occasion
 I.update({
@@ -4054,7 +4129,7 @@ CATER_TYPES = {
     ('box', 'Staff meals', 'Bulk festive meals for staff and sites.'),
   ],
   'plan_title': 'National Day falls in the busiest weeks.',
-  'plan': '''<p>The Eid Al Etihad public holiday in 2026 is on Wednesday 2 and Thursday 3 December. Offices usually celebrate in the last working days before it, from late November to 1 December, which is also the start of year-end party season. Those days fill first, so send your date and headcount as soon as you know them. We need at least one day's notice and do not take same-day orders.</p>
+  'plan': '''<p>The Eid Al Etihad public holiday in 2027 is expected on Thursday 2 and Friday 3 December. Offices usually celebrate in the last working days before it, from late November to 1 December, which is also the start of year-end party season. Those days fill first, so send your date and headcount as soon as you know them. We need at least one day's notice and do not take same-day orders.</p>
 <p>For ideas on format, menu and timing, read our guide to <a href="/guides/uae-national-day-office-celebration/">planning a National Day office celebration</a>.</p>
 <p>Arabic coffee and dates for guests, a generous rice dish at the centre, grills and salads, and luqaimat to finish make a classic National Day spread. Tell us whether you want an Emirati-inspired menu, a mix of cuisines that reflects your team, or both.</p>
 <p>See every key date in our <a href="/guides/uae-event-catering-calendar/">UAE event catering calendar</a>.</p>''',
@@ -4062,7 +4137,7 @@ CATER_TYPES = {
            ('Mains', ['Machboos, mandi and rice dishes', 'Grills and roasts', 'Salads and mezze', 'Vegetarian mains']),
            ('To finish', ['Luqaimat and Arabic sweets', 'Fruit', 'Karak tea, juices and soft drinks'])],
   'faqs': [
-    ('When is UAE National Day 2026?', 'The Eid Al Etihad public holiday in 2026 is on Wednesday 2 and Thursday 3 December.'),
+    ('When is UAE National Day 2027?', 'The Eid Al Etihad public holiday is expected on Thursday 2 and Friday 3 December 2027. National Day 2026 was on 2 December.'),
     ('When do offices hold National Day celebrations?', 'Usually in the last working days before the holiday, from late November to 1 December. Book early, because those days overlap with year-end party season.'),
     ('How late can I book National Day catering?', 'We need at least one day\'s notice: we do not take same-day orders. The days just before the holiday fill first, so send your date, venue and headcount as soon as you can.'),
     ('Can you cater a National Day lunch at our office?', 'Yes. We deliver ready to serve, or set up a full buffet at your office, with a menu built around your headcount.'),
@@ -4549,7 +4624,7 @@ if __name__ == '__main__':
     page_home(); page_meal_plans()
     for s in AREAS: page_area(s)
     page_guides(); page_guide_best(); page_guide_cost(); page_guide_students(); page_guide_weekly_monthly(); page_guide_office_dso(); page_guide_dfc(); page_guide_affordable(); page_guide_halal()
-    page_guide_jafza(); page_guide_staff_meals(); page_guide_healthy(); page_guide_professionals(); page_guide_vegetarian()
+    page_guide_jafza(); page_guide_staff_meals(); page_guide_healthy(); page_guide_professionals(); page_guide_vegetarian(); page_guide_tokens()
     page_guide_food_per_person(); page_guide_catering_cost(); page_guide_corporate_checklist(); page_guide_home_party(); page_guide_styles(); page_guide_wedding()
     for s in CATER_AREAS: page_cater_area(s)
     page_guide_calendar(); page_guide_corporate_iftar(); page_guide_diwali(); page_guide_year_end(); page_guide_national_day(); page_guide_christmas_home(); page_guide_office_christmas(); page_guide_nye(); page_guide_thanksgiving()
