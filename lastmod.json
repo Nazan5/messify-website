@@ -1,258 +1,278 @@
 {
  "/": {
-  "date": "2026-12-13",
-  "hash": "54357343fd156de7bff9d67d2147918f14a3079d"
+  "date": "2026-12-14",
+  "hash": "6452d7869ab2c9d6bf9f0c8b6090ec17bd019c10"
  },
  "/about/": {
-  "date": "2026-12-13",
-  "hash": "ec80ed2f0d051ef700d8a3ee789bdfce506e179a"
+  "date": "2026-12-14",
+  "hash": "3b2b85942afe6e92f55da90dc90794f765cc12e7"
  },
  "/catering/": {
-  "date": "2026-12-13",
-  "hash": "689ebc0a3d6e64a58b5936d6a9c691b3dc2517a0"
+  "date": "2026-12-14",
+  "hash": "9c127e4df2011bc38339b5a28a899aa37e233381"
  },
  "/catering/abu-dhabi/": {
-  "date": "2026-12-13",
-  "hash": "e7d77f9ab78801932a5fc176ac1aa186ec1a9fbc"
+  "date": "2026-12-14",
+  "hash": "1564214aa104b06c690bb6bd5298a866c0cbe614"
  },
  "/catering/ajman/": {
-  "date": "2026-12-13",
-  "hash": "51ea58dbe8c77ead63dd2932fba50b14ba85d1b7"
+  "date": "2026-12-14",
+  "hash": "77923267572b5d7f54b6af14a1c1430e5e876000"
  },
  "/catering/birthday-parties/": {
-  "date": "2026-12-13",
-  "hash": "c2bd85dc41815bbeb7e9094809cc0d41b197f112"
+  "date": "2026-12-14",
+  "hash": "b8fab2bac3bed74332ee5b5b1408219322be0403"
  },
  "/catering/business-meetings/": {
-  "date": "2026-12-13",
-  "hash": "74204bf86fd4f2ae4a86587b002f5f20e4aeae13"
+  "date": "2026-12-14",
+  "hash": "14662fb4519c4016e3f37d9103b00264c1b0f03e"
  },
  "/catering/christmas-year-end-parties/": {
-  "date": "2026-12-13",
-  "hash": "ffc20378acaa9176dba34defdcfcedba9f311ebc"
+  "date": "2026-12-14",
+  "hash": "2ed2cb54f76621c6d7dd5d0cf0645a88985a253f"
  },
  "/catering/corporate-events/": {
-  "date": "2026-12-13",
-  "hash": "96ecf304095b28d378e27f7ddfc820c1d8a5affc"
+  "date": "2026-12-14",
+  "hash": "af89d78c0b6bc955f73d27b4ea9e5fa4b3d15841"
  },
  "/catering/diwali/": {
-  "date": "2026-12-13",
-  "hash": "d496a58c922e6a897c910f82389cef91dc07b807"
+  "date": "2026-12-14",
+  "hash": "172abe90fd263a23d545a08572136a317b6ce9c5"
  },
  "/catering/dubai/": {
-  "date": "2026-12-13",
-  "hash": "8694d8558e6351c9c24a2cd11dc293fe547e2484"
+  "date": "2026-12-14",
+  "hash": "f49c40c207a6d15264d84f9df7e97c7d29a2e09f"
  },
  "/catering/eid/": {
-  "date": "2026-12-13",
-  "hash": "e520ff21e50c4d88636978e0f0427c27bd5a3bc0"
+  "date": "2026-12-14",
+  "hash": "ff2c0c036a1d80a9a86ad8d9b894f52f355aa457"
  },
  "/catering/family-gatherings/": {
-  "date": "2026-12-13",
-  "hash": "51f257e4c3bd54a24c655738c73b20166d951e49"
+  "date": "2026-12-14",
+  "hash": "4c38e6a16350040c460fc42d2775098d6392d44d"
  },
  "/catering/fujairah/": {
-  "date": "2026-12-13",
-  "hash": "a2e0d6e66e108e91b085ac60b43af5be68e4a761"
+  "date": "2026-12-14",
+  "hash": "9688e63b4820da31cb10d125b25617338c5faaa8"
  },
  "/catering/iftar/": {
-  "date": "2026-12-13",
-  "hash": "3622c7368276c4fd47788487929d3ce0884b4a0c"
+  "date": "2026-12-14",
+  "hash": "df846acfcf12ef910adfe317d78d32153e5e4c60"
  },
  "/catering/national-day/": {
-  "date": "2026-12-13",
-  "hash": "8e2ad2ed3af9c72de1f2c5307ae658246c51f8e3"
+  "date": "2026-12-14",
+  "hash": "db592634231659ed7a9a02534c2489f5bfb46081"
  },
  "/catering/new-years-eve/": {
-  "date": "2026-12-13",
-  "hash": "0d907a2177bd5d8251b0dfd8aa377cf96afd3a79"
+  "date": "2026-12-14",
+  "hash": "63324c9f8ddbc02ee23fdc2f07cb12c98db610b0"
  },
  "/catering/ras-al-khaimah/": {
-  "date": "2026-12-13",
-  "hash": "2998e0d778c02e3154e6707b727c7d5e2bdebafb"
+  "date": "2026-12-14",
+  "hash": "7933f6c2a6b424788cc00434fd36d4c704834de3"
  },
  "/catering/sharjah/": {
-  "date": "2026-12-13",
-  "hash": "41bcbbd53e2ea979e2006f8d57097267b6773db1"
+  "date": "2026-12-14",
+  "hash": "d44b722d3c5213d682dca60edcf2c3955da60e8a"
  },
  "/catering/umm-al-quwain/": {
-  "date": "2026-12-13",
-  "hash": "fcb1e074988be1b267072eec098e414a57928cb7"
+  "date": "2026-12-14",
+  "hash": "1dfec97ae2dc21d9aa954cda5e4d1352b81015b2"
  },
  "/catering/university-events/": {
-  "date": "2026-12-13",
-  "hash": "eedf8184b1af173ad2857209d4ef29401632bf73"
+  "date": "2026-12-14",
+  "hash": "19d438f1d4f1c6a686cae54d6da8464c9a50c072"
  },
  "/catering/weddings/": {
-  "date": "2026-12-13",
-  "hash": "0de268de818e921d8c3205eecd52943635ae6a5e"
+  "date": "2026-12-14",
+  "hash": "673e6f3d32076d65a68cb79cc2e827f6f1c6c58d"
  },
  "/guides/": {
-  "date": "2026-12-13",
-  "hash": "7de66df7da1afcbad57b845a1af78525583107c4"
+  "date": "2026-12-14",
+  "hash": "63284f2be2688fb437df174ad3135af7617cbe2f"
  },
  "/guides/affordable-meal-plans-dubai/": {
-  "date": "2026-12-13",
-  "hash": "0d7ab9b2933e8cb483181f8b1ac567bbfd732d0b"
+  "date": "2026-12-14",
+  "hash": "91edd6295b200ad92ae03a0d25a65e9ad626cf32"
  },
  "/guides/best-meal-plans-dubai/": {
-  "date": "2026-12-13",
-  "hash": "bc26fa59d772aab2909ac41be0bb176bc59cb885"
+  "date": "2026-12-14",
+  "hash": "59bcfdf49f3ebb776559a8bdc9455b4c8ff2242f"
  },
  "/guides/buffet-vs-plated-catering/": {
-  "date": "2026-12-13",
-  "hash": "5fda1704f166ced53ece771c76f9c091c71ecc76"
+  "date": "2026-12-14",
+  "hash": "f60a572d5107e47713039b10a774c82e635872e4"
  },
  "/guides/catering-cost-dubai/": {
-  "date": "2026-12-13",
-  "hash": "b3f96521466bfe386f6fa2a32586ec4c7560564a"
+  "date": "2026-12-14",
+  "hash": "f61876c5e4f0ca1841100f6db06509503c5c65fb"
  },
  "/guides/christmas-dinner-party-at-home-dubai/": {
-  "date": "2026-12-13",
-  "hash": "9828d196156f0edbda70ee135fc59ad0694acc2c"
+  "date": "2026-12-14",
+  "hash": "b5a4e22c798c437d481fa43d40d458cea5e96fc2"
  },
  "/guides/corporate-event-catering-checklist/": {
-  "date": "2026-12-13",
-  "hash": "c93a59ba7996229aebd4c2f579f7c77d6d64d04a"
+  "date": "2026-12-14",
+  "hash": "6da7bd9f000c57a1116098e483f13e7d04d68f31"
  },
  "/guides/corporate-iftar-planning/": {
-  "date": "2026-12-13",
-  "hash": "fd625432b91641d5cad328b8eec1345d0895ac5e"
+  "date": "2026-12-14",
+  "hash": "20a06dce084ce0e19752cbaa1b34f8eb04480554"
  },
  "/guides/diwali-party-food-planning/": {
-  "date": "2026-12-13",
-  "hash": "edd6922eeeb76605163caed71bc235e461a8a40e"
+  "date": "2026-12-14",
+  "hash": "3cd6804d268a5d9826cf03299ebfdc45ce7010c1"
+ },
+ "/guides/family-meal-plans-dubai/": {
+  "date": "2026-12-14",
+  "hash": "75c76310ef2aa67a09847124005f33987868efbe"
  },
  "/guides/halal-meal-plans-dubai/": {
-  "date": "2026-12-13",
-  "hash": "cf9d71a1ba18fd95f9e5a28b05b13f25ccf5a036"
+  "date": "2026-12-14",
+  "hash": "b23538f3702d52ab9bf5da88feb5f981e8ac6659"
  },
  "/guides/healthy-meal-plans-dubai/": {
-  "date": "2026-12-13",
-  "hash": "fe24fbd89e2a5c017e9e738e17be365a10c99b86"
+  "date": "2026-12-14",
+  "hash": "c9cee7ec01cd402a0b4abfb774d0f9686f16a5dc"
  },
  "/guides/how-meal-plan-tokens-work/": {
-  "date": "2026-12-13",
-  "hash": "53eb5acb04e781bbb94804a4809e0004f188a6b2"
+  "date": "2026-12-14",
+  "hash": "558a288c0ec239df49574379a55e69f8a58a3925"
  },
  "/guides/how-much-food-per-person-catering/": {
-  "date": "2026-12-13",
-  "hash": "c69f77f3b8119d8e0260f42049beee7a73bffce6"
+  "date": "2026-12-14",
+  "hash": "5a6b6e820489ba6ad9518000222d34cd1c1c889c"
  },
  "/guides/meal-delivery-dubai-festival-city/": {
-  "date": "2026-12-13",
-  "hash": "01b33583242a6a93b93a85bdc723a36670831e72"
+  "date": "2026-12-14",
+  "hash": "1ddd0e95b684bdcece6f2a7cd13bf2d5fa775049"
+ },
+ "/guides/meal-delivery-international-city/": {
+  "date": "2026-12-14",
+  "hash": "304be69427f19e4f13e430d2f1ede3c26a877797"
  },
  "/guides/meal-plan-cost-dubai/": {
-  "date": "2026-12-13",
-  "hash": "8c64272b73ab06b408bc26b46a7f991d0412b390"
+  "date": "2026-12-14",
+  "hash": "9bb8dd33124802a9ba0e5aa6d1e0a64d40246705"
+ },
+ "/guides/meal-plans-shift-workers-dubai/": {
+  "date": "2026-12-14",
+  "hash": "79af89d435a2f99595df651e427f688c822fadd1"
  },
  "/guides/meal-plans-working-professionals-dubai/": {
-  "date": "2026-12-13",
-  "hash": "664a50f64a0c4df78599ef82d2d799619e341aa3"
+  "date": "2026-12-14",
+  "hash": "a30517b2ddda717588ee55b5833f46c2c717842b"
  },
  "/guides/new-years-eve-party-food-dubai/": {
-  "date": "2026-12-13",
-  "hash": "08d2e3073ad9ba51f5095b56b815e4e6c4fe515b"
+  "date": "2026-12-14",
+  "hash": "369c5aeb0d202f6ed95257b67f63b0aab4662d62"
  },
  "/guides/office-christmas-party-ideas-dubai/": {
-  "date": "2026-12-13",
-  "hash": "0497e14faddc06a08c5fbc3cae532767c0dbdccd"
+  "date": "2026-12-14",
+  "hash": "a03a47fba0574714fe505a348967b35824eb1e7f"
+ },
+ "/guides/office-lunch-delivery-dip/": {
+  "date": "2026-12-14",
+  "hash": "fd8791bf5af5e09cfa246db516f7ce66ab3861b9"
  },
  "/guides/office-lunch-delivery-jebel-ali-jafza/": {
-  "date": "2026-12-13",
-  "hash": "b8f890467e8ebce53c44a5f92a4c11d48da96949"
+  "date": "2026-12-14",
+  "hash": "8e71e8a2ee4d6e51eb533e31cce2e7488a182bde"
  },
  "/guides/office-lunch-delivery-silicon-oasis/": {
-  "date": "2026-12-13",
-  "hash": "eabd73c35c72b79ef13bfa3cc2ad839b2c58c0ca"
+  "date": "2026-12-14",
+  "hash": "ddf99f2ae44f7502468b0d5321612f568fbdc3c9"
  },
  "/guides/office-year-end-party-catering/": {
-  "date": "2026-12-13",
-  "hash": "a4b2d58f6895def7ba00c4225170dd0b82d459c6"
+  "date": "2026-12-14",
+  "hash": "5a96b026b60f799db4cc0676669e3b065eca38ab"
  },
  "/guides/party-catering-at-home-dubai/": {
-  "date": "2026-12-13",
-  "hash": "9810dee4cdd68f9c2501c7ec45b991d7d8aa0832"
+  "date": "2026-12-14",
+  "hash": "d2b70d6f6967e94a4cf9a3cd3bee9769e4da7d2f"
  },
  "/guides/staff-meal-plans-companies-dubai/": {
-  "date": "2026-12-13",
-  "hash": "70cd83e97cbca76c00c3eb323a97b42770ba7736"
+  "date": "2026-12-14",
+  "hash": "d330501758c4d9e0cbe473630caf4dcc5cafd7ab"
  },
  "/guides/student-meal-plans-dubai/": {
-  "date": "2026-12-13",
-  "hash": "18d8f5059a26978a25a572fc67a2c357033af5dc"
+  "date": "2026-12-14",
+  "hash": "24b60aa58c4fadb2ddb1863fa7c16b4cacf99aca"
  },
  "/guides/thanksgiving-uae/": {
-  "date": "2026-12-13",
-  "hash": "dd4eae3e285c646df1219e570d2fd7e6ebac8d26"
+  "date": "2026-12-14",
+  "hash": "f6694bd77b50f4d3d2ffc326e7a2b8f6959a7220"
  },
  "/guides/uae-event-catering-calendar/": {
-  "date": "2026-12-13",
-  "hash": "2d79b03e28d71d616f29714955ac7c9b02ecd516"
+  "date": "2026-12-14",
+  "hash": "da72721fb78da38a3c23c30326746510557afb11"
  },
  "/guides/uae-national-day-office-celebration/": {
-  "date": "2026-12-13",
-  "hash": "082d5ed7f6ccf4b3c9b16d665f94a75bebb8fc3f"
+  "date": "2026-12-14",
+  "hash": "fb0209805b4d931f827147d81ae4c43e888cb838"
  },
  "/guides/vegetarian-meal-plans-dubai/": {
-  "date": "2026-12-13",
-  "hash": "4e0cdfcbb3f1dd31a3d025486670d01b64ff461a"
+  "date": "2026-12-14",
+  "hash": "873bee02b36f71642988b3faa3933170e11dc30c"
  },
  "/guides/wedding-catering-checklist-uae/": {
-  "date": "2026-12-13",
-  "hash": "fde62169cd7d22ec8a1c5f5b6a2065a8dfe5115f"
+  "date": "2026-12-14",
+  "hash": "6773299ef12f2eb00e23c2ba45ffceac3d367edd"
  },
  "/guides/weekly-vs-monthly-meal-plan/": {
-  "date": "2026-12-13",
-  "hash": "cbb6e52617af4c2cb279276dec0225378b965f49"
+  "date": "2026-12-14",
+  "hash": "b0017c459203613f5a8dd9217d0e41049852a1d6"
  },
  "/meal-plans/": {
-  "date": "2026-12-13",
-  "hash": "7ef58d92203044097643132d8be2614276f3a616"
+  "date": "2026-12-14",
+  "hash": "2db724a908301dfd521608a57184b8160a4b5c97"
  },
  "/meal-plans/academic-city/": {
-  "date": "2026-12-13",
-  "hash": "04625e551fbc63c5b832372ca03243e3882503b1"
+  "date": "2026-12-14",
+  "hash": "643a887172b8b004e99433d03f70930f30741add"
  },
  "/meal-plans/al-aweer/": {
-  "date": "2026-12-13",
-  "hash": "e86d8b399d08c27b04c31bfbb97d8b48d02332c5"
+  "date": "2026-12-14",
+  "hash": "e7a24e7582c46a9c9b84ca008a0e17e9cb82506d"
  },
  "/meal-plans/al-furjan/": {
-  "date": "2026-12-13",
-  "hash": "c60777ce609ecfbdc950113ab903098f89b28e47"
+  "date": "2026-12-14",
+  "hash": "8876390cd98fcb863f09c378b291d8bdbd147281"
  },
  "/meal-plans/dubai-investments-park/": {
-  "date": "2026-12-13",
-  "hash": "80c94c82d0db08086fe9ca06fca6f84b4c067dfc"
+  "date": "2026-12-14",
+  "hash": "226bf38232d27a743ae07cfd90606376a60ed772"
  },
  "/meal-plans/dubai-south/": {
-  "date": "2026-12-13",
-  "hash": "75ce605c3d79fb700982f5705ef3dfb239614351"
+  "date": "2026-12-14",
+  "hash": "0d590a0675da9c70f9d494ca6241a2d26e1dff9e"
+ },
+ "/meal-plans/dubailand/": {
+  "date": "2026-12-14",
+  "hash": "0db745a097723709fc4242a062def09ed7af2fd3"
  },
  "/meal-plans/festival-city/": {
-  "date": "2026-12-13",
-  "hash": "b94899274fca9de96289292647361f4a5ba65a2d"
+  "date": "2026-12-14",
+  "hash": "876b0567e91581bfde5b340f366874710c3876a0"
  },
  "/meal-plans/international-city/": {
-  "date": "2026-12-13",
-  "hash": "99bb7ff53f423b44479442d788756c380771c022"
+  "date": "2026-12-14",
+  "hash": "651c6b5fe47e17aba4b609f0ba764849db340fcb"
  },
  "/meal-plans/jebel-ali/": {
-  "date": "2026-12-13",
-  "hash": "6f036ecc504dd95de5e19c7e768d043ff01aea3b"
+  "date": "2026-12-14",
+  "hash": "f7da48992624440a5df4b7ed74a985550ba32212"
  },
  "/meal-plans/silicon-oasis/": {
-  "date": "2026-12-13",
-  "hash": "a7278c39a9bb64c70b9833eb60a8900af581851e"
+  "date": "2026-12-14",
+  "hash": "ebf32eb669c56d906c05c3a729c04983b34b0c6f"
  },
  "/privacy/": {
-  "date": "2026-12-13",
-  "hash": "86a641116f4e067617e8c3ac8f1a14056c61988e"
+  "date": "2026-12-14",
+  "hash": "e373feac5b7d6bc18bf27991db07ec7ddf0e5d2d"
  },
  "/terms/": {
-  "date": "2026-12-13",
-  "hash": "f854d062b68a9921f43d56a0d7a50b98fc69ed08"
+  "date": "2026-12-14",
+  "hash": "eb16c32927c5e6ff0afb48220a725c76da28df18"
  }
 }

@@ -29,7 +29,7 @@ LOGO = BASE + '/assets/img/messify-logo.png'
 
 ONE_LINER = ('Messify is a Dubai meal-plan and catering company. Its meals are cooked fresh every day in a partner kitchen in International City '
              'and delivered as weekly and monthly meal plans across Dubai Academic City, Dubai Silicon Oasis, International City, '
-             'Dubai Festival City (DFC), Al Aweer, Dubai Investments Park (DIP), Jebel Ali (JAFZA), Al Furjan and Dubai South, from AED 25.63 a meal. '
+             'Dubai Festival City (DFC), Al Aweer, Dubai Investments Park (DIP), Jebel Ali (JAFZA), Al Furjan, Dubai South and Dubailand (Liwan and Majan), from AED 25.63 a meal. '
              'It also caters corporate events, parties, university events and weddings across Dubai, Sharjah, Ajman, Abu Dhabi, Ras Al Khaimah, Umm Al Quwain and Fujairah.')
 
 PLANS = [  # meals a day, length, tokens, price
@@ -50,10 +50,11 @@ PLACES = {
     'jebel-ali': 'Jebel Ali and Jebel Ali Free Zone (JAFZA)',
     'al-furjan': 'Al Furjan, Dubai',
     'dubai-south': 'Dubai South',
+    'dubailand': 'Dubailand (Liwan, Queue Point and Majan)',
 }
 # Meal plan delivery areas. The first four get every-morning delivery; never promise "every morning" for the others.
 MEAL_AREAS_TXT = ('Dubai Academic City, Dubai Silicon Oasis, International City, Dubai Festival City (DFC), Al Aweer, '
-                  'Dubai Investments Park (DIP), Jebel Ali (including JAFZA), Al Furjan and Dubai South')
+                  'Dubai Investments Park (DIP), Jebel Ali (including JAFZA), Al Furjan, Dubai South and Dubailand (Liwan and Majan)')
 CORE_AREAS_TXT = 'Dubai Academic City, Dubai Silicon Oasis, International City and Dubai Festival City (DFC)'
 CATER_EMIRATES = ['Dubai', 'Sharjah', 'Ajman', 'Abu Dhabi', 'Ras Al Khaimah', 'Umm Al Quwain', 'Fujairah']
 CATER_TXT = 'Dubai, Sharjah, Ajman, Abu Dhabi, Ras Al Khaimah, Umm Al Quwain and Fujairah'
@@ -610,6 +611,7 @@ def page_home():
         <li><a href="/meal-plans/al-furjan/">Meal plans in Al Furjan</a></li>
         <li><a href="/meal-plans/dubai-south/">Meal plans in Dubai South</a></li>
         <li><a href="/meal-plans/al-aweer/">Meal plans in Al Aweer</a></li>
+        <li><a href="/meal-plans/dubailand/">Meal plans in Dubailand</a></li>
         <li><a href="/guides/office-lunch-delivery-silicon-oasis/">Office lunch delivery in Silicon Oasis</a></li>
         <li><a href="/guides/office-lunch-delivery-jebel-ali-jafza/">Office lunch delivery in Jebel Ali and JAFZA</a></li>
       </ul></div>
@@ -818,14 +820,16 @@ AREAS = {
     ('What happens during exams or semester breaks?', "Skip busy days in the app and use those tokens on other days of your plan. Heading home for the break? Choose a weekly plan, or start your monthly plan when you're back."),
     ('How much is a meal plan for students in Academic City?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
   ],
+  'pro': "Teaching on campus or working in one of the offices around DIAC? Lunch arrives with the rest of the day's meals every morning, so the working day never stops for a food run.",
+  'family': "Families living around Academic City can put each person on their own plan. Everyone picks their own meals in the app, and the whole household's meals arrive together every morning.",
   'form_area': 'Dubai Academic City',
  },
  'silicon-oasis': {
   'daily': True, 'card': ('Dubai Silicon Oasis', 'Offices, residents, RIT Dubai and DSOA University Residence.'),
   'name': 'Silicon Oasis', 'place': 'Dubai Silicon Oasis', 'kicker': 'Dubai Silicon Oasis (DSO)',
-  'title': 'Meal Plans in Dubai Silicon Oasis (DSO) | Messify',
-  'desc': 'Daily meal plans and office lunch delivery in Dubai Silicon Oasis, for teams, residents and RIT Dubai students. From AED 25 a meal.',
-  'h1': 'Meal plans in Silicon Oasis.',
+  'title': 'Meal Plans in Silicon Oasis (DSO): Office & Home | Messify',
+  'desc': 'Daily meal plans in Silicon Oasis for working professionals and families: lunch for the office, dinner for home, delivered every morning. From AED 25 a meal.',
+  'h1': 'Meal plans in Silicon Oasis, for work and home.',
   'lede': 'Office lunch delivery, dinner for home and breakfast for the morning rush. We deliver every morning across Dubai Silicon Oasis, from RIT Dubai and DSOA University Residence to the offices and towers around DSO.',
   'facts': [('From AED 25', 'per meal'), ('Every morning', 'to your office or home'), ('Team plans', 'for offices in DSO')],
   'img': ('fresh-chill.webp', 'fresh-chill.webp', 1000, 844, 'A chicken and vegetable bowl on an office desk beside a laptop, coffee and a Certified Chill ice pack', '50% 50%'),
@@ -845,15 +849,21 @@ AREAS = {
     ('Do you deliver to offices in Dubai Silicon Oasis?', 'Yes. We deliver every morning to offices and business centres across DSO, so lunch is sorted before the workday starts.'),
     ('Do you deliver to RIT Dubai and DSOA University Residence?', 'Yes. We deliver every morning to RIT Dubai students, including DSOA University Residence and other student housing in Silicon Oasis.'),
     ('Can our team get a meal plan together?', 'Yes. We offer monthly office meal plans for teams. Message us on WhatsApp with your team size and office location.'),
+    ('Is there a meal plan for families in Academic City?', "Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal. The household's meals arrive together every morning."),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
+    ('Is there a meal plan for families in Silicon Oasis?', "Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal. The household's meals arrive together every morning."),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
     ('How much is a meal plan in Silicon Oasis?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
   ],
+  'pro': "Working in a DSO office or from home in one of the towers? Lunch arrives with the rest of the day's meals every morning, so you can eat at your desk without waiting for a rider at 1 PM.",
+  'family': "Families and couples in Silicon Oasis villas and apartments each get their own plan and pick their own meals, and the day's meals for everyone arrive together every morning, ready for the fridge.",
   'form_area': 'Dubai Silicon Oasis',
  },
  'international-city': {
   'daily': True, 'card': ('Home of our partner kitchen', 'Every cluster, minutes from where your meals are cooked.'),
   'name': 'International City', 'place': 'International City, Dubai', 'kicker': 'International City, Dubai',
-  'title': 'Meal Plans in International City, Dubai | Messify',
-  'desc': 'Cooked in our partner kitchen in International City. Fresh daily meal plans delivered every morning across the clusters, from AED 25 a meal.',
+  'title': 'Meal Plans in International City: Daily Delivery | Messify',
+  'desc': 'Daily meal plans for working professionals and families in International City, cooked in the clusters and delivered every morning. From AED 25 a meal.',
   'h1': 'Meal plans in International City, cooked right here.',
   'lede': "Messify meals are cooked in our partner kitchen in International City, so they travel the shortest distance of all. Fresh, balanced meals delivered every morning across the clusters.",
   'facts': [('From AED 25', 'per meal'), ('Every morning', 'to every cluster'), ('Cooked here', 'in International City')],
@@ -864,6 +874,7 @@ AREAS = {
     ('home', 'Nearby', ['Dubai Silicon Oasis', 'Dubai Academic City'], 'Both a short drive from International City'),
   ],
   'why_title': 'Why International City chooses Messify.',
+  'guide': ('/guides/meal-delivery-international-city/', 'Read our guide to daily meal delivery in International City'),
   'reasons': [
     ('Cooked next door', 'Your meals are cooked in International City and reach you minutes later, packed cold with an ice pack.'),
     ('Simple monthly budgeting', 'One plan, one price. The 3-meal monthly plan works out to AED 25.63 a meal, with breakfast, lunch and dinner covered.'),
@@ -873,14 +884,18 @@ AREAS = {
     ('Where are Messify meals cooked?', 'In our partner kitchen in International City, Dubai. Meals are cooked every day and delivered from here each morning.'),
     ('Do you deliver to every cluster in International City?', 'Yes. We deliver across the International City clusters. Message us your cluster and building and we will confirm.'),
     ('Do you also deliver to Silicon Oasis and Academic City?', 'Yes. Both are a short drive from International City and we deliver there every morning.'),
+    ('Is there a meal plan for families in International City?', "Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal. The household's meals arrive together every morning."),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
     ('How much is a meal plan in International City?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
   ],
+  'pro': 'Leave for work with lunch in your bag and come home to dinner already in the fridge. Your meals are cooked in International City and delivered across the clusters every morning, before most people head out.',
+  'family': "Couples and families across the clusters each get their own plan and choose their own meals, so nobody has to plan or cook dinner after a long day. The household's meals arrive together every morning.",
   'form_area': 'International City',
  },
  'festival-city': {
   'daily': True, 'card': ('Dubai Festival City (DFC)', 'Homes in Al Badia and offices across DFC.'),
   'name': 'Festival City', 'place': 'Dubai Festival City', 'kicker': 'Dubai Festival City (DFC)',
-  'title': 'Meal Plans in Dubai Festival City (DFC) | Messify',
+  'title': 'Meal Plans in Festival City (DFC): Home & Office | Messify',
   'desc': 'Daily meal plans delivered every morning in Dubai Festival City (DFC), to homes in Al Badia and offices across DFC. 100% halal, from AED 25 a meal.',
   'h1': 'Meal plans in Dubai Festival City.',
   'lede': "Breakfast, lunch and dinner for DFC, delivered together every morning. Fresh, 100% halal meals cooked daily in our partner kitchen in International City and brought to your home in Al Badia or your office in Dubai Festival City.",
@@ -902,14 +917,18 @@ AREAS = {
     ('Do you deliver meal plans in Dubai Festival City?', "Yes. We deliver every morning to homes and offices across Dubai Festival City (DFC), including Al Badia. All of the day's meals arrive together in one chilled bag."),
     ('Do you deliver to Al Badia Residences and Al Badia Hillside Village?', 'Yes. Message us on WhatsApp with your building and we will confirm the drop-off point.'),
     ('Can I get lunch delivered to my office in DFC?', 'Yes. Your meals arrive every morning, so lunch is sorted before the workday starts. Teams can also share one monthly plan with one delivery for everyone.'),
+    ('Is there a meal plan for families in Festival City?', "Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal. The household's meals arrive together every morning."),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
     ('How much is a meal plan in Dubai Festival City?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
   ],
+  'pro': "Working in DFC or commuting out of it? Lunch is in your bag before you leave, and dinner is waiting in the fridge, because the whole day's meals arrive together every morning.",
+  'family': 'Families in Al Badia and across DFC each get their own plan and pick their own meals in the app. Breakfast, lunch and dinner for the household arrive together every morning.',
   'form_area': 'Dubai Festival City (DFC)',
  },
  'al-aweer': {
   'name': 'Al Aweer', 'place': 'Al Aweer, Dubai', 'kicker': 'Al Aweer (Al Awir), Dubai', 'daily': False,
   'card': ('Next to International City', 'Al Aweer 1 and 2, homes and workplaces around the Al Aweer market.'),
-  'title': 'Meal Plans in Al Aweer, Dubai | Messify',
+  'title': 'Meal Plans in Al Aweer: Homes & Workplaces | Messify',
   'desc': 'Meal plans for homes and workplaces in Al Aweer 1 and 2 and around the Al Aweer market, next door to the kitchen where our meals are cooked. From AED 25 a meal.',
   'h1': 'Meal plans in Al Aweer.',
   'lede': "Al Aweer sits right next to International City, where our partner kitchen cooks every Messify meal. Fresh, balanced, 100% halal meals for homes in Al Aweer 1 and 2 and for teams working around the Al Aweer market, packed cold and ready to reheat.",
@@ -930,14 +949,18 @@ AREAS = {
     ('Do you deliver meal plans to Al Aweer?', 'Yes. We deliver meal plans to homes in Al Aweer 1 and 2 and to workplaces around the Al Aweer market. Message us on WhatsApp with your address and we will confirm.'),
     ('How does delivery work in Al Aweer?', 'Your meals arrive chilled in a Messify bag with an ice pack. Keep them in the fridge and reheat when you are ready to eat. When you start, our team confirms the delivery details for your address on WhatsApp.'),
     ('Can I order for the same day?', 'No. All Messify orders are placed at least a day ahead; we do not take same-day orders. Choose your meals in the app by 6 PM.'),
+    ('Is there a meal plan for families in Al Aweer?', 'Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal.'),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
     ('How much is a meal plan in Al Aweer?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
   ],
+  'pro': 'Working around the Al Aweer market or commuting into the city? Choose lunch for work and dinner for home in the app, and keep both in the fridge until you are ready to eat.',
+  'family': 'Families in Al Aweer 1 and 2 each get their own plan and pick their own meals, so the household is fed without anyone cooking every night. Our kitchen in International City is right next door.',
   'form_area': 'Al Aweer',
  },
  'dubai-investments-park': {
   'name': 'Dubai Investments Park', 'short': 'DIP', 'place': 'Dubai Investments Park', 'kicker': 'Dubai Investments Park (DIP 1 and DIP 2)', 'daily': False,
   'card': ('Dubai Investments Park (DIP)', 'Offices, warehouses and homes in DIP 1, DIP 2 and Green Community.'),
-  'title': 'Meal Plans in Dubai Investments Park (DIP) | Messify',
+  'title': 'Meal Plans in DIP: Office Lunch & Family Meals | Messify',
   'desc': 'Meal plans and staff lunch for offices, warehouses and homes in Dubai Investments Park (DIP 1 and 2) and Green Community. 100% halal, from AED 25 a meal.',
   'h1': 'Meal plans in Dubai Investments Park.',
   'lede': "Lunch for offices, factories and warehouses, and everyday meals for homes in DIP 1, DIP 2 and Green Community. Fresh, balanced, 100% halal meals, cooked daily in our partner kitchen and packed cold, ready to keep in the fridge and reheat.",
@@ -949,7 +972,7 @@ AREAS = {
     ('home', 'Homes', ['Green Community Village and Green Community West', 'Ritaj and other residential buildings in DIP', 'Villas and apartments across DIP'], 'Message us your building to confirm'),
   ],
   'why_title': 'Why people in DIP choose Messify.',
-  'guide': ('/guides/staff-meal-plans-companies-dubai/', 'Read our guide to staff meal plans for companies'),
+  'guide': ('/guides/office-lunch-delivery-dip/', 'Read our guide to office lunch delivery in DIP'),
   'reasons': [
     ('Lunch without leaving site', 'When the nearest food court is a drive away, having lunch already in the office fridge saves the whole break.'),
     ('One plan for the whole team', 'Companies in DIP can cover staff lunch on one monthly plan, and each person still picks their own meals in the app.'),
@@ -960,8 +983,12 @@ AREAS = {
     ('Can a company in DIP get lunch for its staff?', 'Yes. Teams can share one monthly plan, and each person chooses their own meals in the app. Message us with your team size and location for a team plan.'),
     ('How does delivery work in DIP?', 'Your meals arrive chilled in Messify bags with ice packs. Keep them in the fridge and reheat when you are ready. When you start, our team confirms the delivery details for your building on WhatsApp.'),
     ('Can I order for the same day?', 'No. All Messify orders are placed at least a day ahead; we do not take same-day orders.'),
+    ('Is there a meal plan for families in Dubai Investments Park?', 'Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal.'),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
     ('How much is a meal plan in Dubai Investments Park?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
   ],
+  'pro': 'Working in a DIP office, factory or warehouse? Keep lunch in the office fridge and reheat it at your break, without driving out to find food.',
+  'family': 'Families in Green Community, Ritaj and across DIP each get their own plan and pick their own meals in the app, so dinner is decided before anyone gets home.',
   'form_area': 'Dubai Investments Park (DIP)',
  },
  'jebel-ali': {
@@ -990,15 +1017,19 @@ AREAS = {
     ('Can our company get staff lunch in Jebel Ali?', 'Yes. Teams can share one monthly plan, and each person chooses their own meals in the app. Message us with your team size and location for a team plan.'),
     ('How does delivery work in Jebel Ali?', 'Your meals arrive chilled in Messify bags with ice packs. Keep them in the office fridge and reheat at lunch. When you start, our team confirms the delivery details for your site on WhatsApp.'),
     ('Do you deliver to Jebel Ali Village?', 'Yes. We deliver meal plans to homes in Jebel Ali Village. Message us your address to confirm.'),
+    ('Is there a meal plan for families in Jebel Ali?', 'Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal.'),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
     ('How much is a meal plan in Jebel Ali?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
   ],
+  'pro': 'Working in JAFZA or the industrial areas? Keep lunch in the office fridge and reheat it at your break, instead of losing the break to a drive in the heat.',
+  'family': 'Families in Jebel Ali Village each get their own plan and choose their own meals, so lunch and dinner are sorted for the whole household.',
   'form_area': 'Jebel Ali / JAFZA',
  },
  'al-furjan': {
   'name': 'Al Furjan', 'place': 'Al Furjan, Dubai', 'kicker': 'Al Furjan, Dubai', 'daily': False,
   'card': ('Al Furjan', 'Villas, townhouses and apartments across Al Furjan.'),
-  'title': 'Meal Plans in Al Furjan, Dubai | Messify',
-  'desc': 'Meal plans for homes in Al Furjan: villas, townhouses and apartments near Al Furjan Pavilion. Fresh, balanced, 100% halal meals from AED 25 a meal.',
+  'title': 'Meal Plans in Al Furjan: Families & Professionals | Messify',
+  'desc': 'Meal plans for families and working professionals in Al Furjan villas, townhouses and apartments. Lunch for work, dinner for home, from AED 25 a meal.',
   'h1': 'Meal plans in Al Furjan.',
   'lede': "Breakfast, lunch and dinner sorted for homes across Al Furjan, from the villas and townhouses to the apartments around Al Furjan Pavilion. Fresh, balanced, 100% halal meals with a new menu every day, packed cold and ready to reheat.",
   'facts': [('From AED 25', 'per meal'), ('New menu', 'every day'), ('Skip a day', 'have it later in your plan')],
@@ -1009,7 +1040,7 @@ AREAS = {
     ('office', 'Nearby', ['Jebel Ali and JAFZA', 'Dubai Investments Park'], 'Both on our delivery map too'),
   ],
   'why_title': 'Why people in Al Furjan choose Messify.',
-  'guide': ('/guides/meal-plans-working-professionals-dubai/', 'Read our guide to meal plans for working professionals'),
+  'guide': ('/guides/family-meal-plans-dubai/', 'Read our guide to meal plans for families and couples'),
   'reasons': [
     ('No daily food decision', 'Your meals are chosen ahead in the app, so dinner is already in the fridge when you get home from work.'),
     ('A new menu every day', 'Indian, Arabic and Continental dishes, with a vegetarian option every day, for every meal.'),
@@ -1020,14 +1051,18 @@ AREAS = {
     ('How does delivery work in Al Furjan?', 'Your meals arrive chilled in a Messify bag with an ice pack. Keep them in the fridge and reheat when you are ready. When you start, our team confirms the delivery details for your building on WhatsApp.'),
     ('Can I order for the same day?', 'No. All Messify orders are placed at least a day ahead; we do not take same-day orders.'),
     ('Is the food halal? Is there a vegetarian option?', 'Every Messify meal is 100% halal, and there is a vegetarian option every day, for every meal.'),
+    ('Is there a meal plan for families in Al Furjan?', 'Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal.'),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
     ('How much is a meal plan in Al Furjan?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
   ],
+  'pro': 'Commuting from Al Furjan to JAFZA, Dubai Marina or DIP? Take lunch to work and come home to dinner already in the fridge.',
+  'family': "Families in Al Furjan's villas, townhouses and apartments each get their own plan and pick their own meals in the app, so nobody has to plan or cook dinner every night.",
   'form_area': 'Al Furjan',
  },
  'dubai-south': {
   'name': 'Dubai South', 'place': 'Dubai South', 'kicker': 'Dubai South', 'daily': False,
   'card': ('Dubai South', 'Homes in The Pulse and Emaar South, and teams near Al Maktoum Airport.'),
-  'title': 'Meal Plans in Dubai South | Messify',
+  'title': 'Meal Plans in Dubai South: The Pulse & Emaar South | Messify',
   'desc': 'Meal plans for Dubai South: homes in The Pulse, Emaar South and the Residential District, and teams near Al Maktoum Airport. From AED 25 a meal.',
   'h1': 'Meal plans in Dubai South.',
   'lede': "Everyday meals for homes in The Pulse, Emaar South and the Residential District, and lunch for teams in the Logistics District, the Business Park and around Al Maktoum International Airport. Fresh, balanced, 100% halal meals, packed cold and ready to reheat.",
@@ -1039,7 +1074,7 @@ AREAS = {
     ('office', 'Offices and teams', ['Dubai South Business Park', 'Logistics District', 'Offices and teams around Al Maktoum International Airport (DWC)'], 'Team plans for staff'),
   ],
   'why_title': 'Why people in Dubai South choose Messify.',
-  'guide': ('/guides/staff-meal-plans-companies-dubai/', 'Read our guide to staff meal plans for companies'),
+  'guide': ('/guides/meal-plans-shift-workers-dubai/', 'Read our guide to meal plans for shift workers'),
   'reasons': [
     ('Meals sorted in a growing area', 'New communities often have fewer places to eat nearby. A plan means lunch and dinner are already in the fridge.'),
     ('Lunch for shift teams', 'Logistics and airport teams work around the clock. Keep meals chilled and reheat whenever the break comes.'),
@@ -1050,11 +1085,64 @@ AREAS = {
     ('Can a company in Dubai South get staff meals?', 'Yes. Teams can share one monthly plan, and each person chooses their own meals in the app. Message us with your team size and location.'),
     ('How does delivery work in Dubai South?', 'Your meals arrive chilled in Messify bags with ice packs. Keep them in the fridge and reheat when you are ready. When you start, our team confirms the delivery details for your building on WhatsApp.'),
     ('Can I order for the same day?', 'No. All Messify orders are placed at least a day ahead; we do not take same-day orders.'),
+    ('Is there a meal plan for families in Dubai South?', 'Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal.'),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
     ('How much is a meal plan in Dubai South?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
   ],
+  'pro': 'Working in the Logistics District, the Business Park or around Al Maktoum Airport? Keep meals in the fridge and reheat whenever your break comes, even on a late shift.',
+  'family': 'Families in The Pulse, Emaar South and the Residential District each get their own plan and choose their own meals, which helps in a newer area with fewer places to eat nearby.',
   'form_area': 'Dubai South',
  },
+ 'dubailand': {
+  'name': 'Dubailand', 'place': 'Dubailand, Dubai', 'kicker': 'Dubailand: Liwan, Queue Point and Majan', 'daily': False,
+  'card': ('Dubailand', 'Liwan, Queue Point and Majan, next to Silicon Oasis and Academic City.'),
+  'title': 'Meal Plans in Dubailand: Liwan & Majan | Messify',
+  'desc': 'Meal plans for working professionals and families in Dubailand: Liwan, Queue Point and Majan, next to Silicon Oasis. New menu daily, from AED 25 a meal.',
+  'h1': 'Meal plans in Dubailand, for work and home.',
+  'lede': "Lunch for work and dinner at home, sorted for professionals and families in Liwan, Queue Point, Majan and the Dubailand communities next to Silicon Oasis and Academic City. Fresh, balanced, 100% halal meals with a new menu every day, cooked in our partner kitchen in nearby International City and packed cold, ready to reheat.",
+  'facts': [('From AED 25', 'per meal'), ('Next to DSO', 'and Academic City'), ('Skip a day', 'have it later in your plan')],
+  'img': ('bag-sofa-640.webp', 'bag-sofa.webp', 900, 1350, 'A steaming meal bowl beside a Messify bag and a Certified Chill ice pack', '50% 62%'),
+  'where_title': 'Where we deliver in Dubailand.',
+  'groups': [
+    ('home', 'Homes', ['Liwan, including Queue Point and the buildings around Mazaya Centre', 'Majan', 'Other Dubailand communities next to Silicon Oasis and Academic City'], 'Message us your building to confirm'),
+    ('office', 'Nearby', ['Dubai Silicon Oasis', 'Dubai Academic City', 'International City'], 'All on our delivery map too'),
+  ],
+  'why_title': 'Why people in Dubailand choose Messify.',
+  'guide': ('/guides/family-meal-plans-dubai/', 'Read our guide to meal plans for families and couples'),
+  'reasons': [
+    ('Dinner already decided', 'Your meals are chosen ahead in the app, so dinner is in the fridge when you get home and lunch is ready to take to work.'),
+    ('Cooked close by', 'Our partner kitchen in International City is a short drive from Liwan and Majan, and your meals arrive packed cold with an ice pack.'),
+    ('Priced for everyday eating', 'From AED 25.63 a meal on the 3-meal monthly plan, with a new menu every day and a vegetarian option at every meal.'),
+  ],
+  'faqs': [
+    ('Do you deliver meal plans in Dubailand?', 'Yes. We deliver to Liwan, including Queue Point and the buildings around Mazaya Centre, to Majan and to the other Dubailand communities next to Silicon Oasis and Academic City. Message us on WhatsApp with your building and we will confirm.'),
+    ('Do you deliver to Arjan, Damac Hills 2 or Villanova?', 'Not yet. We deliver to the parts of Dubailand next to Silicon Oasis and Academic City. Choose "Somewhere else" in the form on this page and we will let you know when we reach your area.'),
+    ('How does delivery work in Dubailand?', 'Your meals arrive chilled in a Messify bag with an ice pack. Keep them in the fridge and reheat when you are ready. When you start, our team confirms the delivery details for your building on WhatsApp.'),
+    ('Can I order for the same day?', 'No. All Messify orders are placed at least a day ahead; we do not take same-day orders.'),
+    ('Is there a meal plan for families in Dubailand?', 'Yes. Each person has their own plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans. Two people on the 2-meal monthly plan pay AED 2,800 a month, which is AED 26.92 a meal.'),
+    ('Can I take lunch to work and keep dinner for home?', 'Yes. On a 2-meal plan, take lunch to work and keep dinner in the fridge at home. Every meal arrives packed cold and is ready to reheat.'),
+    ('How much is a meal plan in Dubailand?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
+  ],
+  'pro': 'Working in Silicon Oasis, Academic City or further into the city? Take lunch to work and come home to dinner already in the fridge.',
+  'family': 'Families and couples in Liwan, Queue Point and Majan each get their own plan and pick their own meals in the app, so the household is fed without cooking every night.',
+  'form_area': 'Dubailand (Liwan, Queue Point, Majan)',
+ },
 }
+
+def who_section(a):
+    """Professionals and families: who the plans suit in this area, with the maths for a couple."""
+    if not a.get('pro'):
+        return ''
+    return f'''<section class="sec sec--tint" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Who it's for</p><h2 class="h2" id="who-title">Meal plans for professionals and families in {a['name']}.</h2></div>
+    <div class="reasons">
+      <div class="reason"><h3>For working professionals</h3><p>{a['pro']}</p><p><a href="/guides/meal-plans-working-professionals-dubai/">Meal plans for working professionals {I["arrow"]}</a></p></div>
+      <div class="reason"><h3>For families and couples</h3><p>{a['family']}</p><p><a href="/guides/family-meal-plans-dubai/">Meal plans for families and couples {I["arrow"]}</a></p></div>
+      <div class="reason"><h3>What a couple pays</h3><p>Two people on the 2-meal monthly plan pay AED 2,800 a month for 104 meals, lunch and dinner for both, which is AED 26.92 a meal. Each person picks their own meals in the app and can skip days separately.</p></div>
+    </div>
+  </div>
+</section>'''
 
 def page_area(slug):
     a = AREAS[slug]
@@ -1109,6 +1197,8 @@ def page_area(slug):
     <p class="more-links">Compare before you choose: <a href="/guides/best-meal-plans-dubai/">best meal plans in Dubai, compared</a> · <a href="/guides/affordable-meal-plans-dubai/">affordable meal plans in Dubai</a> · <a href="/guides/meal-plan-cost-dubai/">how much a meal plan costs</a> · <a href="/meal-plans/">all meal plans in Dubai</a></p>
   </div>
 </section>
+
+{who_section(a)}
 
 {plans_section('Meal plans and prices in ' + a['name'] + '.')}
 
@@ -4484,6 +4574,208 @@ def page_guide_thanksgiving():
                  sections, faqs, kind='catering', published=DEC_DATE)
 
 
+# ---------------------------------------------------------------- professionals and families guides (Dec 2026)
+PF_DATE = '2026-12-14'
+GUIDES += [
+    ('/guides/family-meal-plans-dubai/', 'Meal plans for families and couples in Dubai',
+     'How a household meal plan works, what a couple or family pays each month, and how it compares with ordering in.'),
+    ('/guides/meal-delivery-international-city/', 'Daily meal delivery in International City',
+     'How daily meal delivery works across the clusters, what it costs, and lunch for work and dinner for home.'),
+    ('/guides/office-lunch-delivery-dip/', 'Office lunch delivery in Dubai Investments Park',
+     'Team lunch for offices, factories and warehouses in DIP 1 and DIP 2: how it works and what it costs per person.'),
+    ('/guides/meal-plans-shift-workers-dubai/', 'Meal plans for shift workers in Dubai',
+     'Eating well on early, late and night shifts in Jebel Ali, DIP, Dubai South and Al Aweer.'),
+]
+NEW_GUIDE_PATHS += ['/guides/family-meal-plans-dubai/', '/guides/meal-delivery-international-city/', '/guides/office-lunch-delivery-dip/', '/guides/meal-plans-shift-workers-dubai/']
+OFFICE_GUIDES |= {'/guides/office-lunch-delivery-dip/', '/guides/meal-plans-shift-workers-dubai/'}
+
+AREA_LINKS = ('<a href="/meal-plans/silicon-oasis/">Silicon Oasis</a>, <a href="/meal-plans/international-city/">International City</a>, '
+              '<a href="/meal-plans/academic-city/">Academic City</a>, <a href="/meal-plans/festival-city/">Dubai Festival City</a>, '
+              '<a href="/meal-plans/dubailand/">Dubailand (Liwan and Majan)</a>, <a href="/meal-plans/al-aweer/">Al Aweer</a>, '
+              '<a href="/meal-plans/dubai-investments-park/">Dubai Investments Park</a>, <a href="/meal-plans/jebel-ali/">Jebel Ali and JAFZA</a>, '
+              '<a href="/meal-plans/al-furjan/">Al Furjan</a> and <a href="/meal-plans/dubai-south/">Dubai South</a>')
+
+def page_guide_family():
+    sections = f'''
+    <h2>How a family meal plan works</h2>
+    <p>A Messify plan belongs to one person. A household simply has one plan for each person who eats a full meal, and each person picks their own meals in the app from a new menu every day. That means:</p>
+    <ul>
+      <li><b>Everyone eats what they like.</b> One person can choose the biryani while another picks the vegetarian option.</li>
+      <li><b>Plans can differ.</b> One person might take breakfast, lunch and dinner, while another only needs lunch for work.</li>
+      <li><b>Each person skips on their own.</b> Every meal is a token, so if one of you is travelling or eating out, skip in the app and use that token later in the plan.</li>
+    </ul>
+    <p>All meals arrive packed cold with an ice pack. Keep them in the fridge and reheat when you are ready to eat. Orders are placed at least a day ahead; there are no same-day orders.</p>
+
+    <h2>What a couple or family pays</h2>
+    <table class="facts-table">
+      <tr><th scope="row">Couple, lunch and dinner</th><td>2 × 2-meal monthly plans: AED 2,800 a month for 104 meals (AED 26.92 a meal)</td></tr>
+      <tr><th scope="row">Couple, all three meals</th><td>2 × 3-meal monthly plans: AED 3,998 a month for 156 meals (AED 25.63 a meal)</td></tr>
+      <tr><th scope="row">One full day, one lunch only</th><td>A 3-meal plan plus a 1-meal plan: AED 2,714 a month for 104 meals (about AED 26.10 a meal)</td></tr>
+      <tr><th scope="row">Three adults, lunch and dinner</th><td>3 × 2-meal monthly plans: AED 4,200 a month for 156 meals (AED 26.92 a meal)</td></tr>
+      <tr><th scope="row">Trying it first</th><td>2 × 2-meal weekly plans: AED 830 for 28 meals (AED 29.64 a meal)</td></tr>
+    </table>
+    <p>Monthly plans cover 26 days of meals. Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day, and monthly plans AED 715, 1,400 or 1,999. See <a href="/meal-plans/#plans">all plans and prices</a>.</p>
+
+    <h2>How it compares with ordering in</h2>
+    <p>Here is a worked example. If a delivered meal costs a couple around AED 40 each with delivery and service fees, lunch and dinner for two for 26 days comes to 104 × AED 40 = <b>AED 4,160</b>. The same 104 meals on two 2-meal monthly plans cost <b>AED 2,800</b>, a difference of AED 1,360 a month. Your own numbers depend on what you order, so try it with your last month's delivery spend. Our guide to <a href="/guides/meal-plan-cost-dubai/">how much a meal plan costs</a> goes into more detail.</p>
+    <p>The bigger saving for most families is time: no daily decision about dinner, no grocery run for a single meal, and no cooking after a long day at work.</p>
+
+    <h2>What about children?</h2>
+    <p>Children who eat a full adult portion can have their own plan. Many families with younger children put the adults on plans and share a portion with a child. Every day's menu includes Indian, Arabic and Continental dishes, with a vegetarian option at every meal, and every meal is 100% halal.</p>
+
+    <h2>Lunch for work, dinner for home</h2>
+    <p>The most popular setup for working couples is the 2-meal plan: one meal goes to work as lunch and the other stays in the fridge for dinner. Nobody has to plan or cook dinner on a weeknight, and the evening is yours. Read more in our guide to <a href="/guides/meal-plans-working-professionals-dubai/">meal plans for working professionals</a>.</p>
+
+    <h2>Where we deliver</h2>
+    <p>We deliver meal plans to {AREA_LINKS}. If you live somewhere else, choose "Somewhere else" in the form on any meal plan page and we will tell you when we reach your area.</p>
+
+    <h2>How to start</h2>
+    <p>Download the Messify app, choose a plan for each person and pick your meals. Prefer to talk first? Message us on WhatsApp and we will help you choose plans for your household.</p>'''
+    faqs = [
+        ('Do you have family meal plans in Dubai?', 'Yes. Each person in the household has their own Messify plan and picks their own meals in the app, so a family can mix 1, 2 and 3-meal plans.'),
+        ('How much does a meal plan cost for a couple in Dubai?', 'Lunch and dinner for two on 2-meal monthly plans costs AED 2,800 a month for 104 meals, which is AED 26.92 a meal. All three meals for two costs AED 3,998 a month.'),
+        ('Can each family member choose different meals?', 'Yes. Everyone picks their own meals in the app from a new menu every day, including a vegetarian option at every meal.'),
+        ('Can one person skip a day while the other eats?', 'Yes. Every meal is a token, and each person skips on their own plan. Skipped tokens can be used later in the plan.'),
+        ('Does a meal plan cost less than ordering food delivery for a family?', 'Usually. In our worked example, lunch and dinner for two costs AED 4,160 a month at AED 40 per delivered meal, against AED 2,800 on two 2-meal monthly plans.'),
+    ]
+    article_page('/guides/family-meal-plans-dubai/', 'Family meal plans', 'Meal Plans for Families & Couples in Dubai: Costs | Messify',
+                 'How meal plans work for families and couples in Dubai: one plan per person, what a household pays each month, children, and how it compares with ordering in.',
+                 'Meal plans for families and couples in Dubai', 'Meal plan guide · 2026',
+                 'A family meal plan in Dubai is one plan per person: each person picks their own meals in the app and can skip days separately. A couple on lunch and dinner pays AED 2,800 a month for 104 meals with Messify, which is AED 26.92 a meal, and all three meals for two costs AED 3,998 a month. Meals arrive packed cold, ready to reheat.',
+                 sections, faqs, published=PF_DATE)
+
+def page_guide_intl_city():
+    sections = '''
+    <h2>Why a meal plan suits International City</h2>
+    <p>International City is home to thousands of working professionals and families across its clusters. At lunch and dinner time, delivery riders are in demand and parking is tight, so a hot meal can take a while. A meal plan removes the wait: the day's meals are already in your fridge.</p>
+    <p>There is another reason. Every Messify meal is cooked in our partner kitchen here in International City, so your meals travel the shortest distance of any area we deliver to.</p>
+
+    <h2>How daily delivery works</h2>
+    <ol>
+      <li><b>Choose a plan:</b> 1, 2 or 3 meals a day, weekly or monthly.</li>
+      <li><b>Pick your meals</b> in the app by 6 PM for the next day, from a new menu every day.</li>
+      <li><b>Get the whole day's meals every morning</b> in one chilled Messify bag with an ice pack.</li>
+      <li><b>Keep them in the fridge</b> and reheat when you are ready to eat.</li>
+    </ol>
+    <p>Away for a day? Skip in the app and use that token later in your plan. See <a href="/guides/how-meal-plan-tokens-work/">how tokens work</a>.</p>
+
+    <h2>Lunch for work, dinner for home</h2>
+    <p>Most people in International City commute out for work. On a 2-meal plan, take lunch with you in the morning and leave dinner in the fridge, so the evening starts without a decision about food. A 3-meal plan adds breakfast to eat at home or on the way.</p>
+
+    <h2>Couples and families</h2>
+    <p>Each person has their own plan and picks their own meals, and the household's meals arrive together every morning. Two people on lunch and dinner pay AED 2,800 a month for 104 meals. Our guide to <a href="/guides/family-meal-plans-dubai/">meal plans for families and couples</a> has more examples.</p>
+
+    <h2>What it costs</h2>
+    <table class="facts-table">
+      <tr><th scope="row">Weekly plans</th><td>AED 215, 415 or 610 for 1, 2 or 3 meals a day</td></tr>
+      <tr><th scope="row">Monthly plans</th><td>AED 715, 1,400 or 1,999 for 1, 2 or 3 meals a day</td></tr>
+      <tr><th scope="row">Per meal</th><td>AED 25.63 to 30.71, depending on the plan</td></tr>
+    </table>
+
+    <h2>Clusters we deliver to</h2>
+    <p>We deliver across International City, including the China, England, France, Italy, Greece, Russia, Persia, Morocco, Spain and Emirates clusters. Message us your cluster and building and we will confirm the drop-off point.</p>
+
+    <h2>Nearby</h2>
+    <p>We also deliver to <a href="/meal-plans/silicon-oasis/">Dubai Silicon Oasis</a>, <a href="/meal-plans/academic-city/">Academic City</a>, <a href="/meal-plans/al-aweer/">Al Aweer</a> and <a href="/meal-plans/dubailand/">Dubailand (Liwan and Majan)</a>, all a short drive from International City. Start with <a href="/meal-plans/international-city/">meal plans in International City</a>.</p>'''
+    faqs = [
+        ('Is there daily meal delivery in International City?', 'Yes. Messify delivers the whole day\'s meals every morning across the International City clusters, in one chilled bag with an ice pack.'),
+        ('Where are Messify meals cooked?', 'In our partner kitchen in International City, so meals for the clusters travel the shortest distance of any area we deliver to.'),
+        ('How much is a meal plan in International City?', 'Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.'),
+        ('When do I choose my meals?', 'In the app by 6 PM for the next day. We do not take same-day orders.'),
+        ('Can I take lunch to work?', 'Yes. Your meals arrive every morning, so you can take lunch with you and leave dinner in the fridge for the evening.'),
+    ]
+    article_page('/guides/meal-delivery-international-city/', 'International City delivery', 'Daily Meal Delivery in International City, Dubai | Messify',
+                 'How daily meal delivery works in International City, Dubai: the whole day\'s meals every morning, lunch for work and dinner for home, prices and clusters.',
+                 'Daily meal delivery in International City', 'Meal plan guide · 2026',
+                 'Messify delivers the whole day\'s meals every morning across the International City clusters, in one chilled bag, from a partner kitchen in International City itself. Pick your meals in the app by 6 PM for the next day. Plans cost AED 215 to 610 a week or AED 715 to 1,999 a month, which is AED 25.63 to 30.71 per meal.',
+                 sections, faqs, published=PF_DATE)
+
+def page_guide_dip_lunch():
+    sections = '''
+    <h2>The lunch problem in DIP</h2>
+    <p>Dubai Investments Park is spread out. Offices, factories and warehouses in DIP 1 and DIP 2 can be a drive from the nearest food outlet, and in the heat, a lunch run eats most of the break. Ordering in works, but delivery to a warehouse gate or a site office is not always quick.</p>
+    <p>A meal plan fixes that: lunch is already in the office fridge, ready to reheat when the break comes.</p>
+
+    <h2>How a team lunch plan works</h2>
+    <ul>
+      <li><b>One plan for the team.</b> The company covers staff lunch on a monthly plan.</li>
+      <li><b>Everyone chooses their own meal</b> in the app from a new menu every day, with a vegetarian option at every meal.</li>
+      <li><b>Meals arrive chilled</b> in Messify bags with ice packs. Keep them in the office fridge and reheat at lunch.</li>
+      <li><b>Leave and days off are covered:</b> every meal is a token, so a skipped day can be used later in the plan.</li>
+    </ul>
+    <p>When you start, our team confirms the delivery details for your building or gate on WhatsApp.</p>
+
+    <h2>What you need at the office</h2>
+    <ul>
+      <li>Fridge space for the team's meals.</li>
+      <li>A microwave to reheat.</li>
+      <li>A person or reception desk to receive the delivery.</li>
+    </ul>
+
+    <h2>What it costs per person</h2>
+    <p>Lunch only, the 1-meal monthly plan costs AED 715 per person for 26 meals, which is AED 27.50 a meal. For a team of 10, that is AED 7,150 a month. Staff who also want dinner can take a 2-meal plan at AED 1,400 a month (AED 26.92 a meal). Our guide to <a href="/guides/staff-meal-plans-companies-dubai/">staff meal plans for companies</a> covers budgets and how to roll a plan out.</p>
+
+    <h2>Homes in DIP</h2>
+    <p>We also deliver to homes in Green Community, Ritaj and across DIP, so staff who live nearby can have lunch and dinner sorted at home too. See <a href="/meal-plans/dubai-investments-park/">meal plans in Dubai Investments Park</a>.</p>
+
+    <h2>Events and one-off lunches</h2>
+    <p>For a town hall, a training day or a year-end party, catering is a better fit than a meal plan: see <a href="/catering/corporate-events/">corporate event catering</a>.</p>'''
+    faqs = [
+        ('Do you deliver office lunch in Dubai Investments Park?', 'Yes. Messify delivers meal plans to offices, factories and warehouses in DIP 1 and DIP 2. Message us on WhatsApp with your building and team size.'),
+        ('How much does staff lunch cost in DIP?', 'The 1-meal monthly plan costs AED 715 per person for 26 meals, which is AED 27.50 a meal.'),
+        ('Can each employee choose their own lunch?', 'Yes. Everyone picks their own meal in the app from a new menu every day, with a vegetarian option at every meal.'),
+        ('What do we need at the office?', 'Fridge space, a microwave and someone to receive the delivery.'),
+        ('Do you deliver to homes in Green Community?', 'Yes. We deliver meal plans to homes in Green Community, Ritaj and across DIP.'),
+    ]
+    article_page('/guides/office-lunch-delivery-dip/', 'DIP office lunch', 'Office Lunch Delivery in DIP, Dubai: Team Plans | Messify',
+                 'Office lunch delivery for teams in Dubai Investments Park (DIP 1 and DIP 2): how a team lunch plan works, what you need, and the cost per person.',
+                 'Office lunch delivery in Dubai Investments Park', 'Meal plan guide · 2026',
+                 'Messify delivers team lunch to offices, factories and warehouses in Dubai Investments Park. Each person picks their own meal in the app, meals arrive chilled for the office fridge, and lunch costs AED 715 per person a month on the 1-meal plan, which is AED 27.50 a meal.',
+                 sections, faqs, published=PF_DATE)
+
+def page_guide_shift():
+    sections = '''
+    <h2>Why shift work makes eating hard</h2>
+    <p>Early starts, late finishes and night shifts don't line up with when most food outlets are busy and open, and after a long shift, cooking is the last thing anyone wants to do. Logistics, warehouse, airport and site teams in Jebel Ali, Dubai Investments Park, Dubai South and Al Aweer often end up eating whatever is closest.</p>
+
+    <h2>How a meal plan fits around shifts</h2>
+    <ul>
+      <li><b>Meals arrive chilled</b> in Messify bags with ice packs, so they keep in the fridge until your break, whenever it comes.</li>
+      <li><b>Choose 1, 2 or 3 meals a day</b> to match your shift: a main meal before work and one for the break is a common setup.</li>
+      <li><b>Days off and leave are covered.</b> Every meal is a token: skip a day in the app and use it later in your plan. See <a href="/guides/how-meal-plan-tokens-work/">how tokens work</a>.</li>
+      <li><b>Pick ahead.</b> Meals are chosen in the app a day ahead; there are no same-day orders.</li>
+    </ul>
+
+    <h2>Eating well on a night shift</h2>
+    <ul>
+      <li>Eat your main meal before the shift starts, not in the middle of the night.</li>
+      <li>Keep the break meal balanced: protein, rice or bread, and vegetables.</li>
+      <li>Reheat until the food is hot all the way through, and keep chilled meals in the fridge until then.</li>
+      <li>Drink water through the shift.</li>
+    </ul>
+
+    <h2>Plans for shift teams</h2>
+    <p>Companies can cover meals for a whole shift team on one monthly plan, and each person still picks their own meals. That is simpler than a canteen, and nobody loses their break to a food run. Read our guide to <a href="/guides/staff-meal-plans-companies-dubai/">staff meal plans for companies</a>.</p>
+
+    <h2>What it costs</h2>
+    <p>Weekly plans cost AED 215, 415 or 610 for 1, 2 or 3 meals a day. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 30.71 per meal.</p>
+
+    <h2>Where we deliver</h2>
+    <p>For shift teams and the people who work them, see meal plans in <a href="/meal-plans/jebel-ali/">Jebel Ali and JAFZA</a>, <a href="/meal-plans/dubai-investments-park/">Dubai Investments Park</a>, <a href="/meal-plans/dubai-south/">Dubai South</a> and <a href="/meal-plans/al-aweer/">Al Aweer</a>.</p>'''
+    faqs = [
+        ('Can I get a meal plan if I work night shifts?', 'Yes. Messify meals arrive chilled and keep in the fridge until you are ready to reheat them, so they fit any shift pattern.'),
+        ('How many meals a day should a shift worker choose?', 'Many choose two: a main meal before the shift and one for the break. A 3-meal plan adds a third meal for longer shifts.'),
+        ('What happens on my days off?', 'Skip those days in the app and use the tokens later in your plan.'),
+        ('Can a company buy meal plans for a shift team?', 'Yes. Teams can share one monthly plan, and each person picks their own meals in the app.'),
+        ('Which areas do you deliver to for shift workers?', 'Jebel Ali and JAFZA, Dubai Investments Park, Dubai South, Al Aweer and our other delivery areas.'),
+    ]
+    article_page('/guides/meal-plans-shift-workers-dubai/', 'Shift worker meal plans', 'Meal Plans for Shift Workers in Dubai | Messify',
+                 'Meal plans for shift workers in Dubai: eating well on early, late and night shifts, plans for shift teams and delivery to Jebel Ali, DIP and Dubai South.',
+                 'Meal plans for shift workers in Dubai', 'Meal plan guide · 2026',
+                 'A meal plan suits shift work because Messify meals arrive chilled and keep in the fridge until your break, whenever it comes. Choose 1, 2 or 3 meals a day, skip days off in the app, and use those tokens later. Plans cost AED 215 to 610 a week or AED 715 to 1,999 a month, and companies can cover a whole shift team on one plan.',
+                 sections, faqs, published=PF_DATE)
+
+
 def page_lastmods(paths):
     """Sitemap dates that change only when a page's content changes (tracked in lastmod.json), so Google keeps trusting them."""
     import hashlib, datetime, re as _re
@@ -4624,7 +4916,7 @@ if __name__ == '__main__':
     page_home(); page_meal_plans()
     for s in AREAS: page_area(s)
     page_guides(); page_guide_best(); page_guide_cost(); page_guide_students(); page_guide_weekly_monthly(); page_guide_office_dso(); page_guide_dfc(); page_guide_affordable(); page_guide_halal()
-    page_guide_jafza(); page_guide_staff_meals(); page_guide_healthy(); page_guide_professionals(); page_guide_vegetarian(); page_guide_tokens()
+    page_guide_jafza(); page_guide_staff_meals(); page_guide_healthy(); page_guide_professionals(); page_guide_vegetarian(); page_guide_tokens(); page_guide_family(); page_guide_intl_city(); page_guide_dip_lunch(); page_guide_shift()
     page_guide_food_per_person(); page_guide_catering_cost(); page_guide_corporate_checklist(); page_guide_home_party(); page_guide_styles(); page_guide_wedding()
     for s in CATER_AREAS: page_cater_area(s)
     page_guide_calendar(); page_guide_corporate_iftar(); page_guide_diwali(); page_guide_year_end(); page_guide_national_day(); page_guide_christmas_home(); page_guide_office_christmas(); page_guide_nye(); page_guide_thanksgiving()
