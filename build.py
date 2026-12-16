@@ -815,6 +815,7 @@ AREAS = {
     ('One bag, the whole day', 'Breakfast, lunch and dinner arrive together each morning. No waiting for delivery riders between lectures.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in Academic City?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat, delivered every morning. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Do you deliver to KSK Homes and The Myriad?', 'Yes. We deliver every morning to KSK Homes, The Myriad and other student residences in Dubai International Academic City.'),
     ('Can you deliver to my university in Academic City?', 'Yes. We deliver across DIAC, including University of Birmingham Dubai, Middlesex University Dubai, Manipal Academy of Higher Education, BITS Pilani Dubai Campus and Amity University Dubai. Message us with your building and we will confirm the drop-off point.'),
     ('What happens during exams or semester breaks?', "Skip busy days in the app and use those tokens on other days of your plan. Heading home for the break? Choose a weekly plan, or start your monthly plan when you're back."),
@@ -846,6 +847,7 @@ AREAS = {
     ('Flexible for students', 'RIT Dubai students can skip busy days and use those tokens later in the plan. Weekly plans fit neatly around breaks.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in Silicon Oasis?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat, delivered every morning. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Do you deliver to offices in Dubai Silicon Oasis?', 'Yes. We deliver every morning to offices and business centres across DSO, so lunch is sorted before the workday starts.'),
     ('Do you deliver to RIT Dubai and DSOA University Residence?', 'Yes. We deliver every morning to RIT Dubai students, including DSOA University Residence and other student housing in Silicon Oasis.'),
     ('Can our team get a meal plan together?', 'Yes. We offer monthly office meal plans for teams. Message us on WhatsApp with your team size and office location.'),
@@ -881,6 +883,7 @@ AREAS = {
     ('Skip when life happens', 'Away for a day or two? Skip in the app and use those tokens later in your plan.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in International City?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat, delivered every morning. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Where are Messify meals cooked?', 'In our partner kitchen in International City, Dubai. Meals are cooked every day and delivered from here each morning.'),
     ('Do you deliver to every cluster in International City?', 'Yes. We deliver across the International City clusters. Message us your cluster and building and we will confirm.'),
     ('Do you also deliver to Silicon Oasis and Academic City?', 'Yes. Both are a short drive from International City and we deliver there every morning.'),
@@ -914,6 +917,7 @@ AREAS = {
     ('Skip when life happens', 'Away for the weekend or out for dinner? Skip a day in the app and use that token later in your plan.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in Festival City?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat, delivered every morning. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Do you deliver meal plans in Dubai Festival City?', "Yes. We deliver every morning to homes and offices across Dubai Festival City (DFC), including Al Badia. All of the day's meals arrive together in one chilled bag."),
     ('Do you deliver to Al Badia Residences and Al Badia Hillside Village?', 'Yes. Message us on WhatsApp with your building and we will confirm the drop-off point.'),
     ('Can I get lunch delivered to my office in DFC?', 'Yes. Your meals arrive every morning, so lunch is sorted before the workday starts. Teams can also share one monthly plan with one delivery for everyone.'),
@@ -946,6 +950,7 @@ AREAS = {
     ('Skip when life happens', 'Away for a day or eating with family? Skip in the app and use that token later in your plan.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in Al Aweer?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Do you deliver meal plans to Al Aweer?', 'Yes. We deliver meal plans to homes in Al Aweer 1 and 2 and to workplaces around the Al Aweer market. Message us on WhatsApp with your address and we will confirm.'),
     ('How does delivery work in Al Aweer?', 'Your meals arrive chilled in a Messify bag with an ice pack. Keep them in the fridge and reheat when you are ready to eat. When you start, our team confirms the delivery details for your address on WhatsApp.'),
     ('Can I order for the same day?', 'No. All Messify orders are placed at least a day ahead; we do not take same-day orders. Choose your meals in the app by 6 PM.'),
@@ -979,6 +984,7 @@ AREAS = {
     ('Everyday meals at home', 'Living in Green Community or around DIP? A 2 or 3-meal plan covers lunch and dinner without a decision every day.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in DIP (Dubai Investments Park)?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Do you deliver meal plans in Dubai Investments Park?', 'Yes. We deliver to offices, factories, warehouses and homes in DIP 1 and DIP 2, including Green Community. Message us on WhatsApp with your building and we will confirm.'),
     ('Can a company in DIP get lunch for its staff?', 'Yes. Teams can share one monthly plan, and each person chooses their own meals in the app. Message us with your team size and location for a team plan.'),
     ('How does delivery work in DIP?', 'Your meals arrive chilled in Messify bags with ice packs. Keep them in the fridge and reheat when you are ready. When you start, our team confirms the delivery details for your building on WhatsApp.'),
@@ -1013,6 +1019,7 @@ AREAS = {
     ('Flexible around shifts and leave', 'Every meal is a token: skip a day for leave or a site visit and use it later in your plan.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in Jebel Ali or JAFZA?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Do you deliver lunch to offices in JAFZA?', 'Yes. We deliver meal plans to offices and teams in Jebel Ali Free Zone and the Jebel Ali industrial areas. Message us on WhatsApp with your company, gate and building and we will confirm.'),
     ('Can our company get staff lunch in Jebel Ali?', 'Yes. Teams can share one monthly plan, and each person chooses their own meals in the app. Message us with your team size and location for a team plan.'),
     ('How does delivery work in Jebel Ali?', 'Your meals arrive chilled in Messify bags with ice packs. Keep them in the office fridge and reheat at lunch. When you start, our team confirms the delivery details for your site on WhatsApp.'),
@@ -1047,6 +1054,7 @@ AREAS = {
     ('Priced for everyday eating', 'From AED 25.63 a meal on the 3-meal monthly plan, with skip-a-day flexibility built in.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in Al Furjan?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Do you deliver meal plans in Al Furjan?', 'Yes. We deliver meal plans to villas, townhouses and apartments across Al Furjan. Message us on WhatsApp with your building and we will confirm.'),
     ('How does delivery work in Al Furjan?', 'Your meals arrive chilled in a Messify bag with an ice pack. Keep them in the fridge and reheat when you are ready. When you start, our team confirms the delivery details for your building on WhatsApp.'),
     ('Can I order for the same day?', 'No. All Messify orders are placed at least a day ahead; we do not take same-day orders.'),
@@ -1081,6 +1089,7 @@ AREAS = {
     ('Skip when life happens', 'Travelling, working late or eating out? Skip in the app and use that token later in your plan.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in Dubai South?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Do you deliver meal plans in Dubai South?', 'Yes. We deliver to homes in The Pulse, Emaar South and the Residential District, and to teams in the Logistics District, the Business Park and around Al Maktoum Airport. Message us on WhatsApp with your building and we will confirm.'),
     ('Can a company in Dubai South get staff meals?', 'Yes. Teams can share one monthly plan, and each person chooses their own meals in the app. Message us with your team size and location.'),
     ('How does delivery work in Dubai South?', 'Your meals arrive chilled in Messify bags with ice packs. Keep them in the fridge and reheat when you are ready. When you start, our team confirms the delivery details for your building on WhatsApp.'),
@@ -1115,6 +1124,7 @@ AREAS = {
     ('Priced for everyday eating', 'From AED 25.63 a meal on the 3-meal monthly plan, with a new menu every day and a vegetarian option at every meal.'),
   ],
   'faqs': [
+    ('Is there a monthly mess in Dubailand?', 'Yes. Messify is a monthly meal plan: choose 1, 2 or 3 meals a day, pick each meal in the app from a new menu every day, and get them packed cold, ready to reheat. Monthly plans cost AED 715, 1,400 or 1,999, which is AED 25.63 to 27.50 a meal, and weekly plans start at AED 215.'),
     ('Do you deliver meal plans in Dubailand?', 'Yes. We deliver to Liwan, including Queue Point and the buildings around Mazaya Centre, to Majan and to the other Dubailand communities next to Silicon Oasis and Academic City. Message us on WhatsApp with your building and we will confirm.'),
     ('Do you deliver to Arjan, Damac Hills 2 or Villanova?', 'Not yet. We deliver to the parts of Dubailand next to Silicon Oasis and Academic City. Choose "Somewhere else" in the form on this page and we will let you know when we reach your area.'),
     ('How does delivery work in Dubailand?', 'Your meals arrive chilled in a Messify bag with an ice pack. Keep them in the fridge and reheat when you are ready. When you start, our team confirms the delivery details for your building on WhatsApp.'),
